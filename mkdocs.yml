@@ -1,9 +1,10 @@
 site_name: Рисуем автомобиль мечты
 site_description: От эскиза до цифрового двойника — практическая книга о разработке автомобиля на открытых инструментах
 site_author: Автор книги «Жигули глазами инженера»
-# site_url и repo_url заполняются после создания репозитория на GitHub
-# site_url: https://<user>.github.io/<repo>/
-# repo_url: https://github.com/<user>/<repo>
+site_url: https://misanaproger.github.io/Draw-dream-car/
+repo_url: https://github.com/MisanaProger/Draw-dream-car
+repo_name: MisanaProger/Draw-dream-car
+edit_uri: edit/main/docs/
 copyright: Текст книги и модели — см. README
 
 theme:
@@ -17,6 +18,7 @@ theme:
     - navigation.indexes
     - search.highlight
     - content.code.copy
+    - content.action.edit
   palette:
     - scheme: default
       primary: indigo
