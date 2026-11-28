@@ -1,0 +1,115 @@
+site_name: Рисуем автомобиль мечты
+site_description: От эскиза до цифрового двойника — практическая книга о разработке автомобиля на открытых инструментах
+site_author: Автор книги «Жигули глазами инженера»
+# site_url и repo_url заполняются после создания репозитория на GitHub
+# site_url: https://<user>.github.io/<repo>/
+# repo_url: https://github.com/<user>/<repo>
+copyright: Текст книги и модели — см. README
+
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/css/extra.css
+
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/vendor/katex/contrib/auto-render.min.js
+  - assets/js/katex-init.js
+  - path: assets/vendor/model-viewer/model-viewer.min.js
+    type: module
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+nav:
+  - 'О книге':
+    - index.md
+    - 'Как устроен сайт и проект': about/format.md
+    - 'Инструменты': about/tools.md
+    - 'Эталон: ВАЗ-2101': reference/vaz2101.md
+  - 'Часть I. Замысел':
+    - part-1/index.md
+    - '1. Зачем ещё один автомобиль': part-1/01-zachem.md
+    - '2. От желаний к требованиям': part-1/02-tz.md
+    - '3. Бенчмаркинг': part-1/03-benchmark.md
+    - '4. Выбор концепции': part-1/04-koncepciya.md
+    - '5. Бюджеты проекта': part-1/05-byudzhety.md
+  - 'Часть II. Архитектура':
+    - part-2/index.md
+    - '6. Человек в центре': part-2/06-chelovek.md
+    - '7. Компоновка': part-2/07-komponovka.md
+    - '8. Платформа': part-2/08-platforma.md
+    - '9. Системы и интерфейсы': part-2/09-sistemy.md
+  - 'Часть III. Форма и кузов':
+    - part-3/index.md
+    - '10. Эскиз и пропорции': part-3/10-eskiz.md
+    - '11. Поверхности': part-3/11-poverhnosti.md
+    - '12. Аэродинамика': part-3/12-aerodinamika.md
+    - '13. Силовая структура': part-3/13-silovaya-struktura.md
+    - '14. Пассивная безопасность': part-3/14-passivnaya-bezopasnost.md
+    - '15. Материалы и соединения': part-3/15-materialy.md
+  - 'Часть IV. Шасси':
+    - part-4/index.md
+    - '16. Кинематика подвески': part-4/16-kinematika-podveski.md
+    - '17. Динамика автомобиля': part-4/17-dinamika.md
+    - '18. Тормоза и рулевое управление': part-4/18-tormoza-rul.md
+    - '19. Колёса и шины': part-4/19-kolesa-shiny.md
+  - 'Часть V. Энергия, электрика, электроника':
+    - part-5/index.md
+    - '20. Силовая установка': part-5/20-silovaya-ustanovka.md
+    - '21. Охлаждение и климат': part-5/21-ohlazhdenie-klimat.md
+    - '22. Бортовая сеть': part-5/22-bortovaya-set.md
+    - '23. Блоки управления и ПО': part-5/23-bloki-po.md
+  - 'Часть VI. Цифровой двойник':
+    - part-6/index.md
+    - '24. Системная модель целиком': part-6/24-sistemnaya-model.md
+    - '25. Верификация и валидация без прототипа': part-6/25-validaciya.md
+    - '26. Двойник в эксплуатации': part-6/26-dvojnik-v-ekspluatacii.md
+  - 'Часть VII. К производству':
+    - part-7/index.md
+    - '27. Технологичность': part-7/27-tehnologichnost.md
+    - '28. Допуски и размерные цепи': part-7/28-dopuski.md
+    - '29. Техпроцесс, оснастка, такт': part-7/29-tehprocess.md
+    - '30. Себестоимость': part-7/30-sebestoimost.md
+    - '31. Сертификация в СНГ': part-7/31-sertifikaciya.md
+    - '32. Цифровой пакет к запуску': part-7/32-cifrovoj-paket.md
+  - 'Мастерская':
+    - lab/index.md
+    - 'Компоновка эталона в 3D': lab/package-3d.md
+    - 'Анимация: кривошипно-шатунный механизм': lab/crank.md
+    - 'Калькулятор: тест выбега': lab/coastdown.md

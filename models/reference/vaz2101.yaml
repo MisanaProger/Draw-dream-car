@@ -1,0 +1,46 @@
+# Эталон: ВАЗ-2101. Единые исходные данные для расчётов книги.
+# status: "паспорт" — справочное значение с источником; "оценка" — допущение, требует проверки замером.
+# Все длины в миллиметрах, массы в килограммах.
+
+name: ВАЗ-2101
+sources:
+  auto_ru: https://auto.ru/catalog/cars/vaz/2101/6256978/6256981/specifications/6256981__6256984/
+  zr_cx: https://www.zr.ru/content/amp/articles/9865-otvechajut_specialisty_vaza_gaza/
+  book1: «Жигули глазами инженера», редакция 2
+
+dimensions:
+  length:          {value: 4043, status: паспорт, source: auto_ru}
+  width:           {value: 1611, status: паспорт, source: auto_ru}
+  height:          {value: 1440, status: паспорт, source: auto_ru}
+  wheelbase:       {value: 2424, status: паспорт, source: auto_ru}
+  track_front:     {value: 1349, status: паспорт, source: auto_ru}
+  track_rear:      {value: 1305, status: паспорт, source: auto_ru}
+  ground_clearance: {value: 170, status: паспорт, source: auto_ru}
+  overhang_front:  {value: 760, status: оценка, note: "сумма свесов 1619 мм известна, деление между осями — оценка"}
+
+wheels:
+  tyre: 155SR13
+  diameter:        {value: 585, status: оценка, note: "по радиусу качения 0,27 м и размерности шины"}
+  width:           {value: 155, status: паспорт}
+
+occupants:
+  # Точки посадки (H-точки) — оценки для учебной компоновочной модели, не заводские данные.
+  front_h_point_x_from_front_axle: {value: 1250, status: оценка}
+  front_h_point_z_from_ground:     {value: 500, status: оценка}
+  rear_h_point_x_from_front_axle:  {value: 2050, status: оценка}
+  rear_h_point_z_from_ground:      {value: 530, status: оценка}
+  seat_y_offset:                   {value: 360, status: оценка}
+
+mass:
+  curb:            {value: 955, status: паспорт, source: auto_ru}
+
+aero:
+  cx:              {value: 0.52, status: паспорт, source: zr_cx, note: "продувка в трубе НТЦ ВАЗа"}
+  cxa_m2:          {value: 0.99, status: расчёт, source: book1, note: "по балансу мощности на максимальной скорости, гл. 13"}
+
+engine:
+  bore_mm: 76
+  stroke_mm: 66
+  conrod_mm: 136
+  power_kw: 47.1
+  rpm_max_power: 5600

@@ -1,0 +1,21 @@
+.lab-app { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+.lab-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: flex-end; margin-bottom: .8rem; }
+.lab-controls label { display: flex; flex-direction: column; font-size: .75rem; gap: .2rem; }
+.lab-controls input[type=number] { width: 7rem; padding: .2rem .3rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 4px; background: transparent; color: inherit; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.lab-mech { width: 220px; max-width: 40%; height: auto; }
+.lab-plot { flex: 1; min-width: 260px; height: auto; }
+.lab-plot.wide { width: 100%; max-width: 640px; }
+.lab-readout { font-size: .75rem; margin-top: .5rem; font-variant-numeric: tabular-nums; }
+.lab-table { font-size: .75rem; }
+.lab-app .axis { stroke: var(--md-default-fg-color--light); stroke-width: 1; }
+.lab-app .lbl { fill: var(--md-default-fg-color--light); font-size: 11px; }
+.lab-app .curve { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 2; }
+.lab-app .marker { fill: var(--md-primary-fg-color); }
+.lab-app .cyl { fill: none; stroke: var(--md-default-fg-color--light); stroke-width: 2; }
+.lab-app .guide { fill: none; stroke: var(--md-default-fg-color--lightest); stroke-dasharray: 4 3; }
+.lab-app .crank { stroke: var(--md-accent-fg-color); stroke-width: 8; stroke-linecap: round; }
+.lab-app .rod { stroke: var(--md-primary-fg-color); stroke-width: 7; stroke-linecap: round; }
+.lab-app .piston { fill: var(--md-default-fg-color--lighter); stroke: var(--md-default-fg-color--light); }
+.lab-app .pin { fill: var(--md-default-fg-color); }
+.lab-app .tdc { stroke: var(--md-accent-fg-color); stroke-dasharray: 3 3; }
