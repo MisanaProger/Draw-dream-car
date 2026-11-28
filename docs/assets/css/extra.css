@@ -19,3 +19,12 @@
 .lab-app .piston { fill: var(--md-default-fg-color--lighter); stroke: var(--md-default-fg-color--light); }
 .lab-app .pin { fill: var(--md-default-fg-color); }
 .lab-app .tdc { stroke: var(--md-accent-fg-color); stroke-dasharray: 3 3; }
+.mp-bar { display: flex; height: 1.6rem; border-radius: 4px; overflow: hidden; margin: .2rem 0 .6rem; max-width: 640px; }
+.mp-bar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .7rem; font-variant-numeric: tabular-nums; transition: width .2s; }
+.mp-legend { font-size: .7rem; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; margin-bottom: .6rem; }
+.mp-legend span { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-left: .6rem; }
+.mp-legend .c1 { background: var(--md-accent-fg-color); margin-left: 0; }
+.mp-legend .c2 { background: var(--md-primary-fg-color); }
+.mp-legend .c3 { background: var(--md-default-fg-color--light); }
+.lab-controls input[type=range] { width: 11rem; }
+.md-typeset .lab-table td, .md-typeset .lab-table th { padding: .25rem 1rem .25rem 0; }
