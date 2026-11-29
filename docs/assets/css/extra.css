@@ -41,3 +41,8 @@
 .qfd-track span { display: block; height: 100%; background: var(--md-accent-fg-color); transition: width .2s; }
 .qfd-val { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .qfd-bar { grid-template-columns: 9rem 1fr 2.5rem; } }
+.lab-controls select { padding: .2rem .3rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 4px; background: transparent; color: inherit; }
+.lab-app .bm-pt { fill: var(--md-primary-fg-color); }
+.lab-app .bm-ref { fill: var(--md-default-fg-color--light); }
+.lab-app .bm-target { fill: var(--md-accent-fg-color); }
+.lab-app .bm-lbl { fill: var(--md-default-fg-color); font-size: 11px; }

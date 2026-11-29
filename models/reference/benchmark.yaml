@@ -1,0 +1,125 @@
+# Глава 1.3. Бенчмарк: эталон ВАЗ-2101 и конкуренты на рынке СНГ (паспортные данные).
+# Все числа — паспорт (каталог или производитель); null — данных нет.
+# Единицы: мм, кг, кВт, км/ч, с, л, л/100 км. Масса — снаряжённая.
+
+cars:
+  vaz2101:
+    short: 2101
+    name: ВАЗ-2101
+    market: СССР, 1970
+    engine: 1,2 л, 64 л.с., 4МКП
+    length: 4043
+    width: 1611
+    height: 1440
+    wheelbase: 2424
+    mass: 955
+    power_kw: 47.1
+    vmax: 142
+    t100: 20.0
+    fuel_l100: 9.2
+    trunk: 325
+    clearance: 170
+    cx: 0.52
+    cxa: 0.99
+    sources: [models/reference/vaz2101.yaml, "https://auto.ru/compare-cars/vaz-2101-vs-vaz-2102/"]
+    note: CₓA — расчёт по выбегу из первой книги (гл. 13), Cₓ — паспорт по «За рулём»
+
+  granta:
+    short: Granta
+    name: Lada Granta седан
+    market: Россия
+    engine: 1,6 л, 90 л.с., 5МКП
+    length: 4280
+    width: 1700
+    height: 1450
+    wheelbase: 2476
+    mass: 1075
+    power_kw: 66.2
+    vmax: 179
+    t100: 11.2
+    fuel_l100: 6.8
+    trunk: 520
+    clearance: 162
+    sources: ["https://autospot.ru/brands/lada/grantasportline/sedan/spec/",
+              "https://auto.ru/catalog/cars/vaz/granta/21377296/21377430/specifications/21377430_23294373_22880448/"]
+    note: версия Sportline (ниже на 50 мм); расход — обычного седана 90 л.с.
+
+  vesta:
+    short: Vesta
+    name: Lada Vesta седан
+    market: Россия
+    engine: 1,6 л, 106 л.с., 5МКП
+    length: 4440
+    width: 1764
+    height: 1496
+    wheelbase: 2635
+    mass: 1220
+    power_kw: 78.0
+    vmax: null
+    t100: 11.3
+    fuel_l100: 7.3
+    trunk: 480
+    clearance: 178
+    sources: ["https://auto.ru/catalog/cars/vaz/vesta/23216223/23216289/specifications/23216289_23603058_23602674/"]
+
+  vesta_cng:
+    short: Vesta CNG
+    name: Lada Vesta CNG
+    market: Россия
+    engine: 1,6 л, 106 л.с. (96 на метане), 5МКП
+    length: 4440
+    width: 1764
+    height: 1496
+    wheelbase: 2635
+    mass: 1380
+    power_kw: 78.0
+    vmax: 178
+    vmax_gas: 165
+    power_kw_gas: 70.6
+    t100: 12.5
+    fuel_l100: 7.3
+    trunk: 250
+    clearance: 178
+    sources: ["https://www.zr.ru/content/articles/981470-lada-vesta-cng-test-za-rulem/"]
+    note: баллон 90 л (22 м³); багажник без баллона 480 л
+
+  cobalt:
+    short: Cobalt
+    name: Chevrolet Cobalt
+    market: Узбекистан, Казахстан, Россия
+    engine: 1,5 л, 106 л.с., 5МКП
+    length: 4479
+    width: 1735
+    height: 1514
+    wheelbase: 2620
+    mass: 1097
+    power_kw: 78.0
+    vmax: 169
+    t100: 11.7
+    fuel_l100: 6.5
+    trunk: 545
+    clearance: 155
+    sources: ["https://auto.ru/catalog/cars/chevrolet/cobalt/specifications/",
+              "https://autospot.ru/brands/chevrolet/cobalt/sedan/spec/"]
+    note: по другим данным масса 1168 кг, багажник 563 л, клиренс 160 мм
+
+  onix:
+    short: Onix
+    name: Chevrolet Onix седан
+    market: Узбекистан, Казахстан
+    engine: 1,2 л, 90 л.с., 5МКП
+    length: 4474
+    width: 1730
+    height: 1474
+    wheelbase: 2600
+    mass: 1050
+    power_kw: 66.2
+    vmax: null
+    t100: null
+    fuel_l100: null
+    trunk: 469
+    clearance: 125
+    sources: ["https://www.auto-data.net/en/chevrolet-onix-ii-plus-1.2-90hp-48830",
+              "https://auto.ru/catalog/cars/chevrolet/onix/23473522/23473561/specifications/23473561_23632689_23473791/",
+              "https://www.chevrolet.uz/en/onix"]
+    note: масса 1046–1055 кг; клиренс 125 мм — по бразильской версии, для СНГ проверить

@@ -102,6 +102,15 @@ requirements:
     verify: тяговый расчёт (гл. 5.1)
     systems: [силовая установка, трансмиссия, кузов]
 
+  - id: R-AERO-01
+    text: Аэродинамическое сопротивление CₓA
+    target: {value: 0.70, unit: м²}
+    threshold: {value: 0.75, unit: м²}
+    status: решение
+    source: бенчмарк (гл. 1.3) — расчёт по Vmax, Granta 0,69 м², Vesta CNG 0,82 м²
+    verify: расчёт в OpenFOAM (гл. 3.3), выбег в модели (гл. 6.2)
+    systems: [кузов, платформа и подвеска, климат]
+
   - id: R-ECO-01
     text: Расход в смешанном цикле (бензин / метан)
     target: {value: "6,5 л / 6,5 м³", unit: на 100 км}
@@ -179,7 +188,7 @@ requirements:
     target: {value: 1230, unit: кг}
     threshold: {value: 1300, unit: кг}
     status: оценка
-    source: бенчмарк — Granta 1085–1115 кг, Cobalt 1140 кг, Vesta CNG 1380 кг
+    source: бенчмарк — Granta 1075–1115 кг, Cobalt 1097–1168 кг, Vesta CNG 1380 кг; риск (гл. 1.3) — по технологии баллонов Vesta выходит около 1300 кг
     verify: бюджет массы (гл. 1.5)
     systems: [кузов, платформа и подвеска, силовая установка, трансмиссия, газовая система, интерьер]
 
