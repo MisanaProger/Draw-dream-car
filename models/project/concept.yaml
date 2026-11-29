@@ -1,0 +1,202 @@
+# Глава 1.4. Выбор концепции: две матрицы решений.
+# Шаг 1 — силовая установка (кузов пока седан): сначала наивная матрица, потом исправленная.
+# Шаг 2 — кузов (силовая установка — победитель шага 1).
+#
+# constraints — жёсткие требования ТЗ: вариант, который их нарушает, выбывает до подсчёта баллов.
+# Критерий:
+#   weight — важность 1–5 (из QFD главы 1.2, оценка);
+#   kind: number — оценка считается из числа (better: low/high), score — оценка 1–5 задана экспертно;
+#   values — по вариантам; note — откуда число или почему такая оценка.
+
+steps:
+  powertrain_naive:
+    title: Силовая установка — первая попытка
+    fixed: кузов седан
+    options:
+      petrol: Бензин
+      bifuel: Бензин + метан с завода
+      phev: Подзаряжаемый гибрид
+      bev: Электромобиль
+    criteria:
+      cost_100km:
+        text: Стоимость 100 км в Узбекистане, тыс. сум
+        weight: 5
+        kind: number
+        better: low
+        values: {petrol: 97.5, bifuel: 40.4, phev: 66.0, bev: 33.8}
+        note: "АИ-92 15 тыс. сум/л, метан 5,75 тыс. сум/м³, зарядка на станции 2,25 тыс. сум/кВт·ч (2026); расход 6,5 л, 6,5 м³ (95 % пробега на метане), 4,4 л (гибрид), 15 кВт·ч"
+      mass_add:
+        text: Прибавка массы к бензиновой версии, кг
+        weight: 4
+        kind: number
+        better: low
+        values: {petrol: 0, bifuel: 180, phev: 190, bev: 213}
+        note: "метан — по Vesta CNG (гл. 1.3); гибрид — батарея 18 кВт·ч и электромашины; электро — батарея 50 кВт·ч при 150 Вт·ч/кг минус ДВС и бак (оценка)"
+      small_series:
+        text: Цена и сложность для малой серии
+        weight: 5
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 1, bev: 2}
+        note: "мотор и КП покупаются; газовая система — готовые компоненты по Правилам ООН № 110; гибрид и электро — высоковольтная система, своя интеграция и Правила ООН № 100 (оценка)"
+      climate:
+        text: Работа в мороз и жару
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 4, bev: 2}
+        note: "электромобиль при −20 °C теряет 40–60 % запаса хода; при зимних ограничениях на АГНКС бифьюэл уходит на бензин"
+      infrastructure:
+        text: Заправка в СНГ
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 5, bev: 2}
+        note: "Узбекистан — около 1,5 тыс. метановых АГНКС; Россия — 1255 газовых заправок, около 7 тыс. зарядных станций, 27,8 тыс. АЗС"
+      repair:
+        text: Ремонт и ресурс
+        weight: 5
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 2, bev: 3}
+        note: "оценка: число систем и доступность ремонта вне дилера"
+      ecology:
+        text: Выбросы
+        weight: 2
+        kind: score
+        values: {petrol: 2, bifuel: 4, phev: 4, bev: 5}
+        note: оценка
+      trunk:
+        text: Багажник
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 3, phev: 3, bev: 4}
+        note: "баллоны или батарея под полом (гл. 1.2–1.3)"
+
+  powertrain:
+    title: Силовая установка — исправленный метод
+    fixed: кузов седан
+    method: "1) выбывают варианты, нарушающие ТЗ; 2) деньги считаются деньгами; 3) баллами — только то, что в деньги не переводится; оценки нормируются только по оставшимся вариантам"
+    options:
+      petrol: Бензин
+      bifuel: Бензин + метан с завода
+      phev: Подзаряжаемый гибрид
+      bev: Электромобиль
+    constraints:
+      - req: R-MASS-01
+        text: Снаряжённая масса не больше порога ТЗ, кг
+        limit: 1300
+        better: low
+        values: {petrol: 1117, bifuel: 1297, phev: 1307, bev: 1330}
+        note: "седан 4,40×1,75 м по бенчмарку (1117 кг) плюс прибавка массы; гибрид и электро выбывают на грани — в пределах точности оценки"
+    money:
+      text: Топливо за 5 лет и доплата за версию, % цены машины
+      values: {petrol: 60, bifuel: 41, phev: 81, bev: 71}
+      breakeven: {price: 161.9, km: 100000, petrol_l: 6.5, gas_m3: 6.5, gas_share: 0.95, p92: 15000, pgas: 5750, premium: 0.16}
+      note: "100 000 км по ценам Узбекистана 2026 к цене Onix 161,9 млн сум; доплата: метан 16 % (как у Vesta CNG: 300 тыс. ₽ из 1,881 млн), гибрид 40 %, электро 50 % (оценка). Масса и сложность уже внутри: в реальном расходе и в доплате. Не учтено обслуживание газовой системы"
+    criteria:
+      trunk:
+        text: Багажник
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 3, phev: 3, bev: 4}
+        note: "баллоны под полом; цель ТЗ 400 л (R-PAS-02)"
+        mitigation: "баллоны под полом — задача компоновки (гл. 2.2)"
+      climate:
+        text: Работа в мороз и жару
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 4, bev: 2}
+        note: "электромобиль при −20 °C теряет 40–60 % запаса хода"
+        mitigation: "бифьюэл: пуск и прогрев на бензине"
+      infrastructure:
+        text: Заправка в СНГ
+        weight: 4
+        kind: score
+        values: {petrol: 5, bifuel: 4, phev: 5, bev: 2}
+        note: "Узбекистан — около 1,5 тыс. АГНКС; Россия — 1255 газовых заправок и 27,8 тыс. АЗС"
+        mitigation: "бифьюэл: при зимних ограничениях на АГНКС — бензин"
+      ecology:
+        text: Выбросы
+        weight: 2
+        kind: score
+        values: {petrol: 2, bifuel: 4, phev: 4, bev: 5}
+        note: оценка
+        mitigation: ""
+
+  body:
+    title: Тип кузова
+    fixed: бензин + метан
+    options:
+      sedan: Седан
+      liftback: Лифтбек
+      wagon: Универсал
+      crossover: Кроссовер (передний привод)
+    constraints:
+      - req: R-AERO-01
+        text: CₓA не больше порога ТЗ, м²
+        limit: 0.75
+        better: low
+        values: {sedan: 0.70, liftback: 0.68, wagon: 0.73, crossover: 0.81}
+        note: "седан — на цели 0,70 м², остальные — пропорционально CₓA относительно седана"
+    criteria:
+      cxa_rel:
+        text: CₓA относительно седана
+        weight: 4
+        kind: number
+        better: low
+        values: {sedan: 1.00, liftback: 0.97, wagon: 1.04, crossover: 1.15}
+        note: "мидель 0,821·W·H; высота 1,50 / 1,50 / 1,52 / 1,63 м; Cₓ 0,34 / 0,33 / 0,35 / 0,36 (оценка)"
+      mass_add:
+        text: Прибавка массы к седану, кг
+        weight: 5
+        kind: number
+        better: low
+        values: {sedan: 0, liftback: 15, wagon: 40, crossover: 120}
+        note: "Tracker тяжелее Onix на той же платформе примерно на 150 кг, часть — турбомотор (оценка)"
+      trunk:
+        text: Багажник при баллонах под полом
+        weight: 4
+        kind: score
+        values: {sedan: 4, liftback: 4, wagon: 5, crossover: 3}
+        note: "Tracker — 393 л против 469 л у Onix на той же платформе"
+      clearance:
+        text: Клиренс 170 мм под нагрузкой
+        weight: 3
+        kind: score
+        values: {sedan: 3, liftback: 3, wagon: 3, crossover: 5}
+        note: "у Tracker 168 мм, у Onix 125 мм; Vesta-седан — 178 мм, значит, седан тоже может"
+      market:
+        text: Спрос
+        weight: 4
+        kind: score
+        values: {sedan: 4, liftback: 3, wagon: 2, crossover: 5}
+        note: "кроссоверы — 71,1 % продаж новых машин в России в 2025 году; в Узбекистане лидеры — седаны Cobalt и Onix"
+      stiffness_tooling:
+        text: Жёсткость кузова и оснастка малой серии
+        weight: 4
+        kind: score
+        values: {sedan: 5, liftback: 3, wagon: 3, crossover: 3}
+        note: "у седана задняя перегородка замыкает кузов; большой задний проём ослабляет его (оценка)"
+      seating:
+        text: Посадка и обзор
+        weight: 3
+        kind: score
+        values: {sedan: 3, liftback: 3, wagon: 3, crossover: 5}
+        note: оценка
+      price:
+        text: Цена
+        weight: 5
+        kind: score
+        values: {sedan: 5, liftback: 4, wagon: 4, crossover: 3}
+        note: "больше металла и стекла — дороже (оценка)"
+
+# Решение главы 1.4 (статус: решение; пересматривается на воротах 1)
+decision:
+  powertrain: бензин + метан с завода (бифьюэл), атмосферный мотор около 73 кВт (оценка, гл. 5.1)
+  body: седан, передний привод
+  runner_up: лифтбек на той же платформе
+  rejected:
+    crossover: "нарушает R-AERO-01 (CₓA ≈ 0,81 м² при пороге 0,75); рыночный риск — 71 % продаж в России; возможная производная версия позже"
+    phev: "R-MASS-01 и цена для малой серии"
+    bev: "R-MASS-01, потеря 40–60 % запаса хода при −20 °C, зарядная сеть"
+  risks:
+    - "масса версии с метаном на пороге 1300 кг (гл. 1.3) → бюджет массы гл. 1.5"
+    - "цена метана: выгода сохраняется до ~10,8 тыс. сум/м³ (сейчас 5,75)"
+    - "багажник 400 л при ~100 л баллонов → баллоны под полом (гл. 2.2)"

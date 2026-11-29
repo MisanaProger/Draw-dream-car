@@ -46,3 +46,9 @@
 .lab-app .bm-ref { fill: var(--md-default-fg-color--light); }
 .lab-app .bm-target { fill: var(--md-accent-fg-color); }
 .lab-app .bm-lbl { fill: var(--md-default-fg-color); font-size: 11px; }
+.md-typeset table.cm { font-size: .7rem; }
+.md-typeset table.cm td.cm-cell { text-align: center; }
+.md-typeset table.cm input[type=range] { width: 4.5rem; vertical-align: middle; margin-right: .3rem; }
+.md-typeset table.cm .cm-out { color: var(--md-default-fg-color--lighter); text-decoration: line-through; }
+.cm-matrix { overflow-x: auto; }
+.md-typeset table.cm td:nth-child(2) { white-space: nowrap; }
