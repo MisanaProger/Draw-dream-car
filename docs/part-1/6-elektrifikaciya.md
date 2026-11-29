@@ -32,7 +32,7 @@
 <text x="48.0" y="53.0" text-anchor="middle">ДВС</text>
 <line class="mech" x1="96" y1="49.0" x2="130" y2="49.0"/>
 <rect class="blk " x="130" y="30" width="96" height="38" rx="6"/>
-<text x="178.0" y="53.0" text-anchor="middle">КП</text>
+<text x="178.0" y="53.0" text-anchor="middle">КПП</text>
 <line class="mech" x1="226" y1="49.0" x2="260" y2="49.0"/>
 <rect class="blk " x="260" y="30" width="96" height="38" rx="6"/>
 <text x="308.0" y="53.0" text-anchor="middle">Колёса</text>
@@ -54,7 +54,7 @@
 <text x="308.0" y="145.0" text-anchor="middle">машина</text>
 <line class="mech" x1="356" y1="135.0" x2="390" y2="135.0"/>
 <rect class="blk " x="390" y="116" width="96" height="38" rx="6"/>
-<text x="438.0" y="139.0" text-anchor="middle">КП</text>
+<text x="438.0" y="139.0" text-anchor="middle">КПП</text>
 <line class="mech" x1="486" y1="135.0" x2="520" y2="135.0"/>
 <rect class="blk " x="520" y="116" width="96" height="38" rx="6"/>
 <text x="568.0" y="139.0" text-anchor="middle">Колёса</text>
@@ -91,7 +91,7 @@
 <rect class="blk " x="520" y="288" width="96" height="38" rx="6"/>
 <text x="568.0" y="311.0" text-anchor="middle">Колёса</text>
 <text class="ttl" x="0" y="364">Электромобиль</text>
-<text x="0" y="428">Нет ДВС, КП, выпуска и бака.</text>
+<text x="0" y="428">Нет ДВС, КПП, выпуска и бака.</text>
 <rect class="blk ele" x="0" y="374" width="96" height="38" rx="6"/>
 <text x="48.0" y="397.0" text-anchor="middle">Батарея</text>
 <line class="elec" x1="96" y1="393.0" x2="130" y2="393.0"/>

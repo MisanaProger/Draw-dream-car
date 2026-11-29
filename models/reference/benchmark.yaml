@@ -7,7 +7,7 @@ cars:
     short: 2101
     name: ВАЗ-2101
     market: СССР, 1970
-    engine: 1,2 л, 64 л.с., 4МКП
+    engine: 1,2 л, 64 л.с., 4МКПП
     length: 4043
     width: 1611
     height: 1440
@@ -28,7 +28,7 @@ cars:
     short: Granta
     name: Lada Granta седан
     market: Россия
-    engine: 1,6 л, 90 л.с., 5МКП
+    engine: 1,6 л, 90 л.с., 5МКПП
     length: 4280
     width: 1700
     height: 1450
@@ -48,7 +48,7 @@ cars:
     short: Vesta
     name: Lada Vesta седан
     market: Россия
-    engine: 1,6 л, 106 л.с., 5МКП
+    engine: 1,6 л, 106 л.с., 5МКПП
     length: 4440
     width: 1764
     height: 1496
@@ -66,7 +66,7 @@ cars:
     short: Vesta CNG
     name: Lada Vesta CNG
     market: Россия
-    engine: 1,6 л, 106 л.с. (96 на метане), 5МКП
+    engine: 1,6 л, 106 л.с. (96 на метане), 5МКПП
     length: 4440
     width: 1764
     height: 1496
@@ -87,7 +87,7 @@ cars:
     short: Cobalt
     name: Chevrolet Cobalt
     market: Узбекистан, Казахстан, Россия
-    engine: 1,5 л, 106 л.с., 5МКП
+    engine: 1,5 л, 106 л.с., 5МКПП
     length: 4479
     width: 1735
     height: 1514
@@ -107,7 +107,7 @@ cars:
     short: Onix
     name: Chevrolet Onix седан
     market: Узбекистан, Казахстан
-    engine: 1,2 л, 90 л.с., 5МКП
+    engine: 1,2 л, 90 л.с., 5МКПП
     length: 4474
     width: 1730
     height: 1474
