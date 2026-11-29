@@ -52,3 +52,21 @@
 .md-typeset table.cm .cm-out { color: var(--md-default-fg-color--lighter); text-decoration: line-through; }
 .cm-matrix { overflow-x: auto; }
 .md-typeset table.cm td:nth-child(2) { white-space: nowrap; }
+.pt-row { display: grid; grid-template-columns: 17rem 1fr 3.2rem; gap: .6rem; align-items: center; font-size: .72rem; margin: .35rem 0; max-width: 760px; }
+.pt-row small { display: block; color: var(--md-default-fg-color--light); font-size: .62rem; }
+.pt-track { display: flex; height: .9rem; background: var(--md-default-fg-color--lightest); border-radius: 3px; overflow: hidden; }
+.pt-prem { background: var(--md-primary-fg-color); }
+.pt-en { background: var(--md-accent-fg-color); }
+.pt-val { text-align: right; font-variant-numeric: tabular-nums; }
+.pt-best .pt-name { font-weight: 700; }
+.pt-legend { font-size: .7rem; margin: .4rem 0; }
+.pt-legend span { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: middle; margin: 0 .3rem 0 .8rem; }
+.arch svg { width: 100%; max-width: 760px; height: auto; }
+.arch .blk { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color--light); stroke-width: 1.2; }
+.arch .ice { fill: var(--md-accent-fg-color); fill-opacity: .15; stroke: var(--md-accent-fg-color); }
+.arch .ele { fill: var(--md-primary-fg-color); fill-opacity: .15; stroke: var(--md-primary-fg-color); }
+.arch text { font-size: 11px; fill: var(--md-default-fg-color); }
+.arch .ttl { font-weight: 700; font-size: 12px; }
+.arch .mech { stroke: var(--md-default-fg-color); stroke-width: 2.5; }
+.arch .elec { stroke: var(--md-primary-fg-color); stroke-width: 2; stroke-dasharray: 5 3; }
+@media (max-width: 600px) { .pt-row { grid-template-columns: 10rem 1fr 2.8rem; } }

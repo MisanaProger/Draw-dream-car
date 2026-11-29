@@ -1,0 +1,53 @@
+# Глава 1.6. Семейство силовых установок на одной платформе.
+# Общая часть всех вариантов — «глайдер»: кузов и шасси из бюджета главы 1.5 (557 + 267 кг).
+# Каждый вариант = глайдер + набор модулей. Массы и цены модулей — оценки, источники в главе.
+# cost_usd — оценка закупочной цены модуля для малой серии; переводится в розницу коэффициентом цепочки цены (гл. 1.5).
+
+glider_kg: 824
+reserve_kg: 25
+payload_kg: 450                      # 5 человек и багаж (оценка); для полной массы
+usd_rub: 75.63                       # курс на 26.06.2026
+price_chain: 1.41                    # розничная цена / полная себестоимость (1,9 / 1,348, гл. 1.5)
+base_price_rub_mln: 1.9              # цена базовой версии (R-MKT-01)
+bay_litres: 160                      # «энергетический отсек» под полом: место под ~100 л газовых баллонов (оценка)
+
+modules:
+  ice:        {text: "ДВС 1,6 л, 73 кВт, с системами", kg: 161, usd: 1500}
+  ice_gen:    {text: "ДВС-генератор 1,5 л для EREV", kg: 120, usd: 1200}
+  mt:         {text: "Механическая КП, 5 ступеней", kg: 66, usd: 500}
+  dht:        {text: "Гибридная трансмиссия с двумя электромашинами (DHT)", kg: 125, usd: 2500}
+  bsg48:      {text: "Стартер-генератор 48 В, батарея 0,5 кВт·ч, DC/DC", kg: 15, usd: 700}
+  eaxle:      {text: "Электропривод 3-в-1 (мотор, инвертор, редуктор), 90 кВт", kg: 50, usd: 1200}
+  generator:  {text: "Генератор 60 кВт с инвертором", kg: 35, usd: 600}
+  hv_misc:    {text: "Бортовое ЗУ, ВВ-проводка, термоконтур батареи", kg: 25, usd: 600}
+  heat_pump:  {text: "Тепловой насос", kg: 8, usd: 400}
+  cng_light:  {text: "Газовая система, облегчённая сталь, 102 л", kg: 112, usd: 1100}
+  fuel_full:  {text: "Бензин 40 л и технические жидкости", kg: 42, usd: 0}
+  fuel_small: {text: "Бензин 30 л и жидкости", kg: 32, usd: 0}
+  fluids_ev:  {text: "Охлаждающая и тормозная жидкости", kg: 8, usd: 0}
+
+batteries:                           # плотность упаковки на уровне батареи и цена, оценки по BNEF и данным о LFP
+  hev:  {text: "Мощностная батарея гибрида", wh_per_kg: 50, wh_per_l: 100, usd_per_kwh: 300}
+  phev: {text: "Батарея PHEV, LFP", wh_per_kg: 120, wh_per_l: 220, usd_per_kwh: 130}
+  ev:   {text: "Тяговая батарея LFP, ячейка-в-батарею", wh_per_kg: 150, wh_per_l: 250, usd_per_kwh: 95}
+
+variants:
+  petrol: {text: Бензин, modules: [ice, mt, fuel_full], energy: petrol}
+  bifuel: {text: Бензин + метан, modules: [ice, mt, fuel_full, cng_light], energy: cng}
+  mild:   {text: Мягкий гибрид 48 В (+ метан), modules: [ice, mt, fuel_full, bsg48, cng_light], energy: cng_mild}
+  hev:    {text: Полный гибрид (DHT), modules: [ice, dht, fuel_full], battery: {type: hev, kwh: 1.5}, energy: hev}
+  phev:   {text: Подзаряжаемый гибрид (DHT), modules: [ice, dht, fuel_full, hv_misc], battery: {type: phev, kwh: 18.3}, energy: phev}
+  erev:   {text: С увеличителем запаса хода (EREV), modules: [ice_gen, generator, eaxle, fuel_small, hv_misc], battery: {type: ev, kwh: 38}, energy: erev}
+  bev40:  {text: Электромобиль 40 кВт·ч, modules: [eaxle, hv_misc, heat_pump, fluids_ev], battery: {type: ev, kwh: 40}, energy: bev}
+  bev60:  {text: Электромобиль 60 кВт·ч, modules: [eaxle, hv_misc, heat_pump, fluids_ev], battery: {type: ev, kwh: 60}, energy: bev}
+
+energy:
+  prices_uzs: {petrol_l: 15000, cng_m3: 5750, kwh_home: 900, kwh_station: 2250}
+  home_share: 0.7                    # доля зарядки дома (оценка: есть место у дома)
+  base_price_uzs_mln: 161.9          # ориентир цены машины в Узбекистане (Chevrolet Onix)
+  km_5y: 100000
+  mild_saving: 0.07                  # мягкий гибрид: 5–9 % по циклам WLTC и NEDC
+  phev_uf: 0.75                      # доля пробега на электричестве у PHEV при 55 км в день (оценка)
+  erev_uf: 0.90                      # то же у EREV (оценка)
+  winter: {rho: 1.39, f_factor: 1.15, heat_kw_ptc: 4.0, heat_kw_hp: 2.5, ice_penalty: 0.10}
+  charge_loss: 0.10

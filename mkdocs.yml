@@ -73,6 +73,7 @@ nav:
     - '1.3. Бенчмаркинг': part-1/3-benchmark.md
     - '1.4. Выбор концепции': part-1/4-koncepciya.md
     - '1.5. Бюджеты проекта': part-1/5-byudzhety.md
+    - '1.6. Гибриды и электромобили': part-1/6-elektrifikaciya.md
   - 'Часть II. Архитектура':
     - part-2/index.md
     - '2.1. Человек в центре': part-2/1-chelovek.md

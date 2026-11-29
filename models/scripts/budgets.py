@@ -92,7 +92,9 @@ def gate(target_mass, rows, mixed_l, full_cost, model_bias):
     return [
         ("ТЗ записано и проходит проверку", "да" if len(tz["requirements"]) >= 19 else "НЕТ"),
         ("Концепция выбрана и записана", "да" if "decision" in concept else "НЕТ"),
-        (f"Масса: оценка {est:.0f} кг при цели {target_mass} и резерве {m['reserve_kg']}", mass_state),
+        ("Семейство силовых установок и энергетический отсек записаны (гл. 1.6)",
+         "да" if "family" in concept.get("decision", {}) else "НЕТ"),
+        (f"Масса версии с метаном: оценка {est:.0f} кг при цели {target_mass} и резерве {m['reserve_kg']}", mass_state),
         (f"Цена: цепочка до себестоимости {full_cost:.2f} млн ₽", "да" if full_cost > 0 else "НЕТ"),
         (f"Расход: модель {lo:.2f}–{hi:.2f} м³/100 км при пороге {thr_m3}", eco_state),
     ]
