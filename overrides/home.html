@@ -1,0 +1,251 @@
+{% extends "main.html" %}
+{#- Главная страница Draw Dream Car. Данные — во front matter docs/index.md. -#}
+
+{% macro car_side(cls="", dims=true) -%}
+<svg class="ddc-car {{ cls }}" viewBox="{{ '0 0 1000 440' if dims else '40 30 920 350' }}" role="img" aria-label="Чертёж автомобиля сбоку: габариты, посадка и энергетический отсек под полом">
+  <defs>
+    <pattern id="ddc-hatch{{ cls|replace(' ','') }}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#ff6a13" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <g class="c-cons">
+    <path d="M20 372H980"/>
+    <path class="c-dash" d="M232 40V400M768 40V400M120 308H880"/>
+  </g>
+  <g class="c-flow">
+    <path pathLength="1" d="M20 236C180 214 330 150 470 84C560 50 690 50 760 76C830 104 880 160 990 170"/>
+    <path pathLength="1" d="M20 210C190 182 340 112 470 56C580 18 700 24 780 52C850 80 900 124 990 132"/>
+    <path pathLength="1" d="M20 186C200 150 350 80 480 30C590 -6 720 0 800 28C870 54 920 94 990 98"/>
+  </g>
+  <g class="c-body">
+    <path class="c-shell" pathLength="1" d="M74 336C64 322 60 300 62 286C63 266 66 256 72 250C78 242 88 238 98 236C180 222 270 212 352 206L472 100C520 78 650 70 712 78C770 92 812 140 842 176C870 180 910 182 934 190C946 210 948 260 940 300C938 318 934 330 928 336L836 336A74 74 0 1 0 700 336L300 336A74 74 0 1 0 164 336Z"/>
+    <path class="c-glass" pathLength="1" d="M372 202L478 106C530 90 650 86 704 92C752 100 790 136 816 174C700 182 520 192 372 202Z"/>
+    <path class="c-line" pathLength="1" d="M590 92L594 196M342 210C338 260 338 300 344 326M800 182C792 210 778 228 760 236M304 326H696M100 252C300 240 600 228 932 212M512 216H540M724 206H750"/>
+    <path class="c-light" d="M66 262C90 254 130 246 160 242L150 256C120 260 90 266 68 272ZM926 198L944 202L945 224L924 221Z"/>
+    <path class="c-line" d="M386 200l18-14h22l-6 16z"/>
+  </g>
+  <g class="c-bay">
+    <rect x="312" y="316" width="376" height="12" rx="2" fill="url(#ddc-hatch{{ cls|replace(' ','') }})"/>
+    <rect x="312" y="316" width="376" height="12" rx="2"/>
+  </g>
+  <g class="c-human">
+    <path class="c-seat" d="M502 268L484 150M704 266L690 140"/>
+    <path d="M396 176L412 214"/>
+    <circle cx="466" cy="138" r="17"/>
+    <path d="M488 262L470 160M488 262L404 242L356 312H384M472 170L436 214L404 196"/>
+    <circle cx="672" cy="134" r="17"/>
+    <path d="M692 262L678 154M692 262L612 250L576 312H604M678 166L650 226L622 236"/>
+  </g>
+  {% for cx in [232, 768] %}
+  <g class="c-wheel" transform="translate({{ cx }} 308)">
+    <circle r="62" class="c-tyre"/>
+    <circle r="44"/>
+    <circle r="30" class="c-dash"/>
+    <circle r="7"/>
+    <path d="M0-44V-9M41.8-13.6L8.6-2.7M25.9 35.6L5.3 7.3M-25.9 35.6L-5.3 7.3M-41.8-13.6L-8.6-2.7"/>
+  </g>
+  {% endfor %}
+  {% if dims %}
+  <g class="c-dim">
+    <path d="M232 400H768M232 394V406M768 394V406M62 424H946M62 380V430M946 380V430M972 372V72M966 72H980M966 372H980M720 72H986"/>
+    <text x="500" y="396" text-anchor="middle">база — решается в гл. 2.2</text>
+    <text x="504" y="420" text-anchor="middle">L 4 400</text>
+    <text x="962" y="222" text-anchor="middle" transform="rotate(-90 962 222)">H 1 501</text>
+  </g>
+  <g class="c-call">
+    <path d="M500 330V348"/><circle cx="500" cy="330" r="3"/>
+    <text x="500" y="364" text-anchor="middle">отсек 160 л · пол +61 мм</text>
+    <path d="M560 64L590 30H700"/><circle cx="560" cy="64" r="3"/>
+    <text x="704" y="34">CₓA ≤ 0,70</text>
+    <path d="M468 140L410 112H300"/><circle cx="468" cy="140" r="3"/>
+    <text x="296" y="116" text-anchor="end">95 % мужчин · 188 см</text>
+  </g>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro car_front() -%}
+<svg class="ddc-front" viewBox="0 0 360 310" role="img" aria-label="Чертёж автомобиля спереди">
+  <path class="c-cons c-dash" d="M180 20V300M20 236H340"/>
+  <path class="c-cons" d="M20 280H340"/>
+  <path class="c-shell" d="M50 262C42 230 40 190 46 160C50 150 60 146 72 144L92 142C104 100 116 64 130 46C150 40 210 40 230 46C244 64 256 100 268 142L288 144C300 146 310 150 314 160C320 190 318 230 310 262Z"/>
+  <path class="c-glass" d="M100 140C112 100 122 70 134 54H226C238 70 248 100 260 140Z"/>
+  <path class="c-line" d="M130 200H230V226H130ZM146 200V226M164 200V226M182 200V226M200 200V226M216 200V226M44 156L28 150V140L52 146M316 156L332 150V140L308 146"/>
+  <path class="c-light" d="M58 176L118 182L114 196L58 192ZM302 176L242 182L246 196L302 192Z"/>
+  <rect class="c-tyre" x="52" y="236" width="40" height="44" rx="6"/>
+  <rect class="c-tyre" x="268" y="236" width="40" height="44" rx="6"/>
+  <g class="c-dim"><path d="M46 296H314M46 290V302M314 290V302"/><text x="180" y="292" text-anchor="middle">B 1 750</text></g>
+</svg>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg class="ddc-ico" viewBox="0 0 120 56" aria-hidden="true">
+{%- set car = "M10 40C9 35 12 32 18 31L36 28L48 19C52 16 56 15 62 15H76C82 15 86 17 90 21L98 28L108 30C112 31 114 34 113 40M24 40H38M86 40H99" %}
+{%- if name == "idea" %}
+  <path d="{{ car }}"/><circle cx="31" cy="40" r="7"/><circle cx="92" cy="40" r="7"/>
+  <path class="i-soft" d="M4 48H116M18 8V50M104 8V50M40 28H98"/>
+  <path class="i-acc" d="M60 6V1M70 9L73 5M50 9L47 5"/>
+{%- elif name == "package" %}
+  <path d="{{ car }}"/><circle cx="31" cy="40" r="7"/><circle cx="92" cy="40" r="7"/>
+  <circle class="i-acc" cx="58" cy="20" r="3.2"/><path class="i-acc" d="M59 24L61 34H50L45 40M61 34L66 30"/>
+  <path class="i-soft" d="M40 37H86"/>
+{%- elif name == "body" %}
+  <path d="{{ car }}"/><circle cx="31" cy="40" r="7"/><circle cx="92" cy="40" r="7"/>
+  <path class="i-soft" d="M20 33C40 30 70 27 106 31M48 19C52 26 54 33 54 40M78 15C80 24 80 32 78 40"/>
+  <path class="i-acc" d="M4 22C20 18 32 10 46 6M4 14C18 10 26 5 36 2"/>
+{%- elif name == "chassis" %}
+  <g transform="rotate(-28 60 28)">
+  <path d="M60 2V8M54 8H66V14H54ZM56 14V32H64V14M60 32V50M52 50H68"/>
+  <path class="i-acc" d="M50 16L70 19L50 22L70 25L50 28L70 31L50 34L70 37L50 40"/>
+  <circle cx="60" cy="2" r="2.5"/><circle cx="60" cy="52" r="2.5"/></g>
+{%- elif name == "energy" %}
+  <rect x="14" y="20" width="54" height="26" rx="3"/><path d="M68 28H72V38H68M27 20V46M41 20V46M55 20V46"/>
+  <path class="i-acc" d="M38 26L32 34H40L34 42"/>
+  <circle cx="94" cy="33" r="13"/><circle cx="94" cy="33" r="5"/><path class="i-soft" d="M94 14V8M94 52V58M76 33H72"/>
+{%- elif name == "twin" %}
+  <path class="i-soft" stroke-dasharray="3 3" transform="translate(6 -6)" d="{{ car }}"/>
+  <path d="{{ car }}"/><circle cx="31" cy="40" r="7"/><circle cx="92" cy="40" r="7"/>
+  <path class="i-acc" d="M36 28L48 19L62 28L76 15L90 21L98 28M48 19L62 15M62 28L76 28L90 21"/>
+  <circle class="i-dot" cx="48" cy="19" r="1.8"/><circle class="i-dot" cx="62" cy="28" r="1.8"/><circle class="i-dot" cx="76" cy="15" r="1.8"/><circle class="i-dot" cx="90" cy="21" r="1.8"/>
+{%- elif name == "flag" %}
+  <path d="M46 54V4"/><path d="M46 6C60 2 70 12 86 8V32C70 36 60 26 46 30"/>
+  <path class="i-fill" d="M46 6C51 5 55 6 59 8V16C55 14 51 13 46 14ZM59 16C63 18 66 20 72 20V28C66 28 63 26 59 24ZM72 12C76 12 81 11 86 8V16C81 19 76 20 72 20ZM46 22C51 21 55 22 59 24V32C55 30 51 29 46 30ZM72 28C76 28 81 27 86 24V32C81 35 76 36 72 36Z"/>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{% block tabs %}
+{% set m = page.meta %}
+{% set total = namespace(ch=0, wr=0) %}
+{% for p in m.parts %}{% set total.ch = total.ch + p.chapters %}{% set total.wr = total.wr + p.written %}{% endfor %}
+<div class="ddc-home">
+
+  <section class="ddc-hero">
+    <div class="ddc-hero__photo">
+      <picture>
+        <source media="(max-width: 60em)" srcset="{{ 'assets/img/hero-mobile.webp' | url }}">
+        <img src="{{ 'assets/img/hero.webp' | url }}" srcset="{{ 'assets/img/hero-1200.webp' | url }} 1200w, {{ 'assets/img/hero.webp' | url }} 1774w" sizes="(max-width: 60em) 100vw, 110vh" width="1774" height="887" alt="Кузов седана на стапеле: спереди — голый металл, сзади — каркас цифровой модели, под полом светится энергетический отсек" fetchpriority="high">
+      </picture>
+      <span class="ddc-pin" style="left: 67.5%; top: 71%;"><i></i><b>Отсек 160 л · пол +61 мм</b></span>
+      <span class="ddc-pin ddc-pin--up" style="left: 63%; top: 29%;"><i></i><b>Крыша 1 501 мм · CₓA ≤ 0,70</b></span>
+    </div>
+    <div class="ddc-wrap ddc-hero__grid">
+      <div class="ddc-hero__text">
+        <p class="ddc-eyebrow">Инженерный путь от идеи к автомобилю</p>
+        <h1 class="ddc-hero__title">От идеи<br><span class="nw">до <span>автомобиля</span></span></h1>
+        <p class="ddc-hero__lead">Полный путь инженерного проектирования — от первого эскиза и технического задания до цифрового двойника и пакета к запуску в производство.</p>
+        <div class="ddc-hero__actions">
+          <a class="ddc-cta ddc-cta--big" href="{{ config.extra.start_url | url }}">Начать читать
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="ddc-more" href="{{ 'about/format/' | url }}"><span class="ddc-more__ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.2v7.6L12 8z" fill="currentColor"/></svg></span>Как устроена книга</a>
+        </div>
+        <dl class="ddc-stats">
+          <div><dt>7</dt><dd>частей и ворот</dd></div>
+          <div><dt>{{ total.ch }}</dt><dd>глав</dd></div>
+          <div><dt>{{ total.wr }}<small>/{{ total.ch }}</small></dt><dd>уже написано</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ddc-wrap ddc-stages" aria-label="Семь частей книги">
+    <ol class="ddc-stages__list">
+      {% for p in m.parts %}
+      <li class="ddc-stage is-{{ p.status }}">
+        <a href="{{ p.link | url }}">
+          <span class="ddc-stage__n">{{ p.n }}</span>
+          {% if p.img %}<img class="ddc-stage__img" src="{{ p.img | url }}" alt="" loading="lazy">{% else %}{{ icon(p.icon) }}{% endif %}
+          <span class="ddc-stage__title">{{ p.title }}</span>
+          <span class="ddc-stage__sub">{{ p.sub }}</span>
+          <span class="ddc-stage__status">
+            {% if p.status == "done" %}<i class="s-done"></i>Ворота пройдены
+            {% elif p.status == "active" %}<i class="s-active"></i>В работе · {{ p.written }} из {{ p.chapters }}
+            {% else %}<i class="s-next"></i>Впереди · {{ p.chapters }} гл.{% endif %}
+          </span>
+          <span class="ddc-stage__bar"><span style="width: {{ (100 * p.written / p.chapters) | round | int }}%"></span></span>
+          <span class="ddc-stage__gate">Ворота: {{ p.gate }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="ddc-wrap ddc-project">
+    <div class="ddc-project__text">
+      <h2 class="ddc-h2">Проект, который<br>учит <span>создавать</span></h2>
+      <div class="ddc-project__body">{{ page.content }}</div>
+      <p class="ddc-project__note">Пошаговый подход, настоящие инженерные методы и расчёты на открытых программах — чтобы вы могли спроектировать свой автомобиль.</p>
+      <a class="ddc-link" href="{{ 'about/format/' | url }}">О проекте <span>→</span></a>
+    </div>
+    <div class="ddc-project__draw" aria-hidden="true">
+      <div class="ddc-sheet">
+        <div class="ddc-sheet__side">{{ car_side("is-mini", false) }}</div>
+        {{ car_front() }}
+        <table class="ddc-spec">
+          <caption>Цели проекта</caption>
+          {% for r in m.specs %}<tr><th>{{ r.k }}</th><td>{{ r.v }}</td></tr>{% endfor %}
+        </table>
+        <div class="ddc-sheet__stamp"><span>Draw Dream Car</span><span>Лист 1 · М 1:20</span></div>
+      </div>
+    </div>
+    <a class="ddc-lab" href="{{ 'lab/' | url }}">
+      <span class="ddc-lab__head">
+        <svg class="ddc-lab__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3.6 17.4a1.4 1.4 0 0 0 2 2l5.9-5.9a4 4 0 0 0 5.2-5.2l-2.4 2.4-2-2 2.4-2.4zM17 15l4 4M15.5 16.5l2-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Мастерская</b>
+      </span>
+      <span class="ddc-lab__text">Интерактивная среда для экспериментов: модели, анимации и калькуляторы по главам книги.</span>
+      <svg class="ddc-iso" viewBox="40 70 340 250" aria-hidden="true">
+<path class="iso-grid" d="M100.5 74.6L-59.4 166.9 M134.2 94.1L-25.6 186.4 M168.0 113.6L8.1 205.9 M201.8 133.1L41.9 225.4 M235.6 152.6L75.7 244.9 M269.3 172.1L109.5 264.4 M303.1 191.6L143.2 283.9 M336.9 211.1L177.0 303.4 M370.7 230.6L210.8 322.9 M404.4 250.1L244.6 342.4 M438.2 269.6L278.3 361.9 M118.5 85.0L460.7 282.6 M78.5 108.1L420.8 305.7 M38.5 131.2L380.8 328.8 M-1.4 154.2L340.8 351.8 M-41.4 177.3L300.9 374.9"/>
+<path class="iso-body iso-far" d="M150.0 137.0L150.0 117.8L161.3 113.9L206.3 134.7L228.8 146.1L251.3 133.1L294.1 156.2L318.9 192.9L348.1 213.4L348.1 248.8L343.6 248.8Z"/>
+<path class="iso-body" d="M71.2 182.5L71.2 163.3L82.5 159.4L127.5 180.2L150.0 191.6L172.5 178.6L215.3 201.7L240.1 238.4L269.3 258.9L269.3 294.3L264.8 294.3Z"/>
+<path class="iso-edge" d="M150.0 137.0L71.2 182.5"/>
+<path class="iso-edge" d="M150.0 117.8L71.2 163.3"/>
+<path class="iso-edge" d="M161.3 113.9L82.5 159.4"/>
+<path class="iso-edge" d="M206.3 134.7L127.5 180.2"/>
+<path class="iso-edge" d="M228.8 146.1L150.0 191.6"/>
+<path class="iso-edge" d="M251.3 133.1L172.5 178.6"/>
+<path class="iso-edge" d="M294.1 156.2L215.3 201.7"/>
+<path class="iso-edge" d="M318.9 192.9L240.1 238.4"/>
+<path class="iso-edge" d="M348.1 213.4L269.3 258.9"/>
+<path class="iso-edge" d="M348.1 248.8L269.3 294.3"/>
+<path class="iso-edge" d="M343.6 248.8L264.8 294.3"/>
+<path class="iso-win" d="M154.5 192.6L174.8 183.5L213.0 204.6L233.3 235.5Z"/>
+<path class="iso-bay" d="M192.8 179.4L287.4 234.0 M287.4 234.0L231.1 266.5 M231.1 266.5L136.5 211.9 M136.5 211.9L192.8 179.4 M192.8 173.7L287.4 228.3 M287.4 228.3L231.1 260.8 M231.1 260.8L136.5 206.2 M136.5 206.2L192.8 173.7 M192.8 179.4L192.8 173.7 M287.4 234.0L287.4 228.3 M231.1 266.5L231.1 260.8 M136.5 211.9L136.5 206.2"/>
+<path class="iso-wheel iso-far" d="M204.0 164.6L203.8 161.5L203.2 158.4L202.1 155.1L200.7 151.9L198.9 148.8L196.8 146.0L194.6 143.4L192.1 141.3L189.6 139.6L187.1 138.4L184.7 137.8L182.4 137.7L180.4 138.1L178.6 139.2L177.1 140.7L176.1 142.7L175.4 145.2L175.2 147.9L175.4 150.9L176.1 154.1L177.1 157.4L178.6 160.6L180.4 163.6L182.4 166.5L184.7 169.0L187.1 171.2L189.6 172.9L192.1 174.1L194.6 174.7L196.8 174.8L198.9 174.3L200.7 173.3L202.1 171.8L203.2 169.7L203.8 167.3L204.0 164.6"/>
+<path class="iso-wheel" d="M125.2 210.1L125.0 207.0L124.4 203.9L123.3 200.6L121.9 197.4L120.1 194.3L118.0 191.5L115.7 188.9L113.3 186.8L110.8 185.1L108.3 183.9L105.9 183.3L103.6 183.2L101.6 183.6L99.8 184.7L98.3 186.2L97.3 188.2L96.6 190.7L96.4 193.4L96.6 196.4L97.3 199.6L98.3 202.9L99.8 206.1L101.6 209.1L103.6 212.0L105.9 214.5L108.3 216.7L110.8 218.4L113.3 219.6L115.7 220.2L118.0 220.3L120.1 219.8L121.9 218.8L123.3 217.3L124.4 215.2L125.0 212.8L125.2 210.1"/>
+<path class="iso-rim" d="M119.8 206.9L119.7 205.1L119.3 203.1L118.6 201.0L117.7 199.0L116.6 197.1L115.3 195.3L113.9 193.7L112.4 192.4L110.8 191.3L109.3 190.6L107.7 190.2L106.3 190.1L105.0 190.4L103.9 191.1L103.0 192.0L102.4 193.3L102.0 194.8L101.8 196.5L102.0 198.4L102.4 200.4L103.0 202.4L103.9 204.4L105.0 206.4L106.3 208.1L107.7 209.7L109.3 211.1L110.8 212.1L112.4 212.9L113.9 213.3L115.3 213.3L116.6 213.0L117.7 212.4L118.6 211.4L119.3 210.2L119.7 208.7L119.8 206.9"/>
+<path class="iso-wheel iso-far" d="M324.7 234.2L324.5 231.2L323.9 228.0L322.8 224.8L321.4 221.6L319.6 218.5L317.5 215.7L315.2 213.1L312.8 211.0L310.3 209.3L307.8 208.1L305.4 207.4L303.1 207.3L301.1 207.8L299.3 208.9L297.8 210.4L296.8 212.4L296.1 214.8L295.9 217.6L296.1 220.6L296.8 223.8L297.8 227.0L299.3 230.2L301.1 233.3L303.1 236.2L305.4 238.7L307.8 240.9L310.3 242.6L312.8 243.8L315.2 244.4L317.5 244.5L319.6 244.0L321.4 243.0L322.8 241.4L323.9 239.4L324.5 237.0L324.7 234.2"/>
+<path class="iso-wheel" d="M245.9 279.7L245.7 276.7L245.1 273.5L244.0 270.3L242.5 267.1L240.8 264.0L238.7 261.2L236.4 258.6L234.0 256.5L231.5 254.8L229.0 253.6L226.6 252.9L224.3 252.8L222.2 253.3L220.5 254.4L219.0 255.9L218.0 257.9L217.3 260.3L217.1 263.1L217.3 266.1L218.0 269.3L219.0 272.5L220.5 275.7L222.2 278.8L224.3 281.7L226.6 284.2L229.0 286.4L231.5 288.1L234.0 289.3L236.4 289.9L238.7 290.0L240.8 289.5L242.5 288.5L244.0 286.9L245.1 284.9L245.7 282.5L245.9 279.7"/>
+<path class="iso-rim" d="M240.5 276.6L240.4 274.7L240.0 272.7L239.3 270.7L238.4 268.7L237.3 266.8L236.0 265.0L234.6 263.4L233.1 262.1L231.5 261.0L229.9 260.3L228.4 259.9L227.0 259.8L225.7 260.1L224.6 260.8L223.7 261.7L223.0 263.0L222.6 264.5L222.5 266.2L222.6 268.1L223.0 270.1L223.7 272.1L224.6 274.1L225.7 276.0L227.0 277.8L228.4 279.4L229.9 280.8L231.5 281.8L233.1 282.6L234.6 283.0L236.0 283.0L237.3 282.7L238.4 282.1L239.3 281.1L240.0 279.9L240.4 278.3L240.5 276.6"/>
+
+      </svg>
+      <span class="ddc-lab__list">{% for l in m.labs %}<span>{{ l.title }}</span>{% endfor %}</span>
+      <span class="ddc-link">Открыть мастерскую <span>→</span></span>
+    </a>
+  </section>
+
+  <section class="ddc-wrap ddc-rules">
+    <h2 class="ddc-h2 ddc-h2--sm">Правила проекта</h2>
+    <ul>
+      {% for r in m.principles %}
+      <li><span class="ddc-rules__n">{{ "%02d" | format(loop.index) }}</span><b>{{ r.k }}</b><span>{{ r.v }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="ddc-wrap ddc-final">
+    <div>
+      <p class="ddc-eyebrow">Первая книга</p>
+      <h2 class="ddc-h2 ddc-h2--sm">«Жигули глазами инженера»</h2>
+      <p>Разбирала готовую машину: почему ВАЗ-2101 устроен именно так. Здесь «копейка» — эталон, на котором проверяется каждый метод.</p>
+    </div>
+    <div class="ddc-final__actions">
+      <a class="ddc-cta ddc-cta--ghost" href="{{ 'reference/vaz2101/' | url }}">Эталон ВАЗ-2101</a>
+      <a class="ddc-cta" href="{{ config.extra.start_url | url }}">Глава 1.1 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block site_nav %}{% endblock %}
+{% block container %}{% endblock %}

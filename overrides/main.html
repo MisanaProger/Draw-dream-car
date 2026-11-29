@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  <link rel="preload" href="{{ 'assets/fonts/manrope-cyrillic-400-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'assets/fonts/exo-2-cyrillic-800-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0d0f12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title ~ ' — ' ~ config.site_name if page.title and not page.is_homepage else config.site_name }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

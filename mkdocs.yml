@@ -9,9 +9,12 @@ copyright: Текст книги и модели — см. README
 
 theme:
   name: material
+  custom_dir: overrides
   language: ru
+  logo: assets/img/logo.svg
+  favicon: assets/img/favicon.svg
+  font: false
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.top
     - navigation.footer
@@ -20,22 +23,29 @@ theme:
     - content.code.copy
     - content.action.edit
   palette:
-    - scheme: default
-      primary: indigo
-      accent: deep orange
-      toggle:
-        icon: material/weather-night
-        name: Тёмная тема
     - scheme: slate
-      primary: indigo
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Светлая тема
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+
+extra:
+  brand: Draw Dream Car
+  start_url: part-1/1-zachem/
 
 extra_css:
   - assets/vendor/katex/katex.min.css
+  - assets/css/fonts.css
+  - assets/css/theme.css
   - assets/css/extra.css
+  - assets/css/home.css
 
 extra_javascript:
   - assets/vendor/katex/katex.min.js

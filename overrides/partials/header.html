@@ -1,0 +1,70 @@
+{#- Шапка в стиле Draw Dream Car: логотип, меню книги, поиск, кнопка «Начать читать». -#}
+<header class="md-header ddc-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <a class="ddc-brand md-ellipsis" href="{{ nav.homepage.url | url }}">{{ config.extra.brand | d(config.site_name) }}</a>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            {% if page.meta and page.meta.title %}{{ page.meta.title }}{% else %}{{ page.title }}{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="ddc-menu">
+      <li class="ddc-menu__item ddc-menu__item--drop">
+        <button class="ddc-menu__link" type="button" aria-haspopup="true">Книга
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="ddc-drop">
+          {% for item in nav %}
+            {% if item.title and item.title.startswith("Часть") and item.children %}
+              {% set first = item.children[0] %}
+              <a class="ddc-drop__link" href="{{ first.url | url }}"><b>{{ loop.index }}</b>{{ item.title.split(". ", 1)[1] if ". " in item.title else item.title }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </li>
+      <li class="ddc-menu__item"><a class="ddc-menu__link" href="{{ 'lab/' | url }}">Мастерская</a></li>
+      <li class="ddc-menu__item"><a class="ddc-menu__link" href="{{ 'reference/vaz2101/' | url }}">Эталон 2101</a></li>
+      <li class="ddc-menu__item"><a class="ddc-menu__link" href="{{ 'about/format/' | url }}">О проекте</a></li>
+    </ul>
+
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    <a class="ddc-cta ddc-cta--ghost ddc-header__cta" href="{{ config.extra.start_url | url }}">Начать читать
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    {% if config.repo_url %}
+      <div class="md-header__source">
+        {% include "partials/source.html" %}
+      </div>
+    {% endif %}
+  </nav>
+</header>

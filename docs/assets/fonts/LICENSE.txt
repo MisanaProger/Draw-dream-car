@@ -1,0 +1,1 @@
+Exo 2, Manrope, JetBrains Mono — SIL Open Font License 1.1 (пакеты @fontsource). Подключаются в assets/css/fonts.css.
