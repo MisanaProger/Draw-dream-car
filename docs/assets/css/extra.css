@@ -70,3 +70,19 @@
 .arch .mech { stroke: var(--md-default-fg-color); stroke-width: 2.5; }
 .arch .elec { stroke: var(--md-primary-fg-color); stroke-width: 2; stroke-dasharray: 5 3; }
 @media (max-width: 600px) { .pt-row { grid-template-columns: 10rem 1fr 2.8rem; } }
+/* гл. 2.1 — человек в разрезе */
+.oc-svg { width: 100%; max-width: 760px; height: auto; }
+.lab-app .oc-floor { stroke: var(--md-default-fg-color--light); stroke-width: 6; }
+.lab-app .oc-bay { fill: var(--md-accent-fg-color); fill-opacity: .25; }
+.lab-app .oc-roof { fill: var(--md-default-fg-color--light); fill-opacity: .5; }
+.lab-app .oc-seat { stroke: var(--md-default-fg-color--lighter); stroke-width: 40; stroke-linecap: round; }
+.lab-app .oc-p1, .lab-app .oc-p2 { stroke-width: 26; stroke-linecap: round; fill: none; }
+.lab-app .oc-p1 { stroke: var(--md-primary-fg-color); }
+.lab-app .oc-p2 { stroke: var(--md-accent-fg-color); }
+.lab-app .oc-head { stroke-width: 14; }
+.lab-app .oc-h { fill: var(--md-default-fg-color); }
+.lab-app .oc-ray { stroke: var(--md-default-fg-color--light); stroke-width: 5; stroke-dasharray: 30 20; }
+.lab-app .oc-svg .lbl { font-size: 46px; }
+.lab-app .oc-svg .axis { stroke-width: 4; }
+.lab-app .oc-svg .guide { stroke-width: 4; stroke-dasharray: 24 16; }
+.oc-bad { color: #c62828; }

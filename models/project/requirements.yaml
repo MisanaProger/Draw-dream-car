@@ -29,7 +29,7 @@ requirements:
     threshold: {value: 5, unit: мест}
     status: решение
     source: scenarios.yaml#personas.family_city
-    verify: манекен в компоновке (гл. 2.1)
+    verify: манекен в компоновке (гл. 2.1 — расчёт, R-ERG-03; гл. 2.2 — 3D)
     systems: [кузов, интерьер]
 
   - id: R-PAS-02
@@ -40,6 +40,51 @@ requirements:
     source: бенчмарк — Vesta CNG 250 л с баллоном против 480 л без него; Cobalt 545 л
     verify: объём по 3D-модели (гл. 2.2)
     systems: [кузов, платформа и подвеска, газовая система]
+
+  - id: R-ERG-01
+    text: Запас над макушкой мужчины 95 % (188 см), передний / задний ряд
+    target: {value: "75 / 60", unit: мм}
+    threshold: {value: "60 / 45", unit: мм}
+    status: оценка
+    source: бенчмарк — Toyota Corolla 2025, H61 973 / 942 мм → 78 / 61 мм (гл. 2.1)
+    verify: occupant_package.py (гл. 2.1), манекен в 3D-модели (гл. 2.2)
+    systems: [кузов, интерьер]
+
+  - id: R-ERG-02
+    text: Ход сиденья водителя — от женщины 5 % (155 см) до мужчины 95 % (188 см)
+    target: {value: 240, unit: мм}
+    threshold: {value: 225, unit: мм}
+    status: оценка
+    source: расчёт по антропометрии NCD-RisC 2019 (гл. 2.1)
+    verify: occupant_package.py (гл. 2.1), компоновка (гл. 2.2)
+    systems: [интерьер]
+
+  - id: R-ERG-03
+    text: Расстояние между точками H переднего и заднего рядов (под R-PAS-01)
+    target: {value: 800, unit: мм}
+    threshold: {value: 770, unit: мм}
+    status: решение
+    source: расчёт колена пассажира 185 см (гл. 2.1)
+    verify: компоновка (гл. 2.2)
+    systems: [кузов, интерьер, платформа и подвеска]
+
+  - id: R-VIS-01
+    text: Обзор вперёд — стёкла и стойки A по Правилам ООН № 125 (угол стойки не больше 6°)
+    target: {value: соответствует, unit: ""}
+    threshold: {value: соответствует, unit: ""}
+    status: закон
+    source: Правила ООН № 125, п. 5.1
+    verify: эскиз (гл. 3.1), кузов (гл. 3.5)
+    systems: [кузов]
+
+  - id: R-PKG-01
+    text: Подъём пола энергетическим отсеком над обычным полом
+    target: {value: 60, unit: мм}
+    threshold: {value: 100, unit: мм}
+    status: решение
+    source: цель R-AERO-01 при высоте 1,50 м и посадке по R-ERG-01 (гл. 2.1)
+    verify: компоновка (гл. 2.2), платформа (гл. 2.3)
+    systems: [платформа и подвеска, кузов, газовая система, тяговая батарея]
 
   - id: R-ENV-01
     text: Работа без отказов в диапазоне температур воздуха

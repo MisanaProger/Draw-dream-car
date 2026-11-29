@@ -1,0 +1,188 @@
+{
+ "people": {
+  "f5": {
+   "text": "Женщина, 5 %",
+   "h": 1546
+  },
+  "f50": {
+   "text": "Женщина, 50 %",
+   "h": 1645
+  },
+  "m50": {
+   "text": "Мужчина, 50 %",
+   "h": 1766
+  },
+  "r185": {
+   "text": "Взрослый 185 см (R-PAS-01)",
+   "h": 1850
+  },
+  "m95": {
+   "text": "Мужчина, 95 %",
+   "h": 1881
+  }
+ },
+ "seg": {
+  "thigh": 0.245,
+  "lower_leg": 0.246,
+  "ankle": 0.039,
+  "hpoint_to_head": 0.46
+ },
+ "posture": {
+  "knee_small_deg": 115,
+  "knee_large_deg": 135,
+  "torso_front_deg": 25,
+  "torso_rear_deg": 27,
+  "h30_front": 260,
+  "h30_rear": 300,
+  "h30_front_min": 230,
+  "h30_rear_min": 260,
+  "rear_rise": 30,
+  "rear_thigh_deg": 15,
+  "knee_radius": 60,
+  "seatback_offset": 230,
+  "knee_clearance_min": 40
+ },
+ "cal": {
+  "floor": 142.5,
+  "gap_f": 78.3,
+  "gap_r": 60.8,
+  "drop": 0.7,
+  "line_f": 862.5,
+  "line_r": 831.8
+ },
+ "clearance": 170,
+ "roof_stack": 35,
+ "aero_ref": {
+  "cxa": 0.7,
+  "height": 1500
+ },
+ "aero": {
+  "target": 0.7,
+  "threshold": 0.75
+ },
+ "vision": {
+  "a_pillar_max_deg": 6,
+  "eye_separation": 65,
+  "v1": {
+   "x": 68,
+   "z": 665
+  },
+  "v2": {
+   "x": 68,
+   "z": 589
+  },
+  "datum_left_deg": 17,
+  "datum_up_deg": 7,
+  "datum_down_deg": 5,
+  "pillar_distance": [
+   600,
+   700,
+   800
+  ],
+  "cowl_distance": 900
+ },
+ "rows": [
+  {
+   "raise": 0,
+   "heel": 312.477,
+   "zf": 572.477,
+   "zr": 602.477,
+   "h30_f": 260,
+   "h30_r": 300,
+   "roof": 1470.0,
+   "cxa": 0.686,
+   "roof_only": 1470,
+   "cxa_roof_only": 0.686,
+   "fuel": 6.81,
+   "state": "цель"
+  },
+  {
+   "raise": 20,
+   "heel": 332.477,
+   "zf": 572.477,
+   "zr": 602.477,
+   "h30_f": 240,
+   "h30_r": 280,
+   "roof": 1470.0,
+   "cxa": 0.686,
+   "roof_only": 1490,
+   "cxa_roof_only": 0.695,
+   "fuel": 6.81,
+   "state": "цель"
+  },
+  {
+   "raise": 40,
+   "heel": 352.477,
+   "zf": 582.477,
+   "zr": 602.477,
+   "h30_f": 230,
+   "h30_r": 260,
+   "roof": 1480.0,
+   "cxa": 0.691,
+   "roof_only": 1510,
+   "cxa_roof_only": 0.705,
+   "fuel": 6.83,
+   "state": "цель"
+  },
+  {
+   "raise": 60,
+   "heel": 372.477,
+   "zf": 602.477,
+   "zr": 622.477,
+   "h30_f": 230,
+   "h30_r": 260,
+   "roof": 1500.0,
+   "cxa": 0.7,
+   "roof_only": 1530,
+   "cxa_roof_only": 0.714,
+   "fuel": 6.86,
+   "state": "цель"
+  },
+  {
+   "raise": 80,
+   "heel": 392.477,
+   "zf": 622.477,
+   "zr": 642.477,
+   "h30_f": 230,
+   "h30_r": 260,
+   "roof": 1520.0,
+   "cxa": 0.709,
+   "roof_only": 1550,
+   "cxa_roof_only": 0.723,
+   "fuel": 6.89,
+   "state": "порог"
+  },
+  {
+   "raise": 100,
+   "heel": 412.477,
+   "zf": 642.477,
+   "zr": 662.477,
+   "h30_f": 230,
+   "h30_r": 260,
+   "roof": 1540.0,
+   "cxa": 0.719,
+   "roof_only": 1570,
+   "cxa_roof_only": 0.733,
+   "fuel": 6.92,
+   "state": "порог"
+  },
+  {
+   "raise": 120,
+   "heel": 432.477,
+   "zf": 662.477,
+   "zr": 682.477,
+   "h30_f": 230,
+   "h30_r": 260,
+   "roof": 1560.0,
+   "cxa": 0.728,
+   "roof_only": 1590,
+   "cxa_roof_only": 0.742,
+   "fuel": 6.95,
+   "state": "порог"
+  }
+ ],
+ "bay_full_raise": 61,
+ "allowed_raise": 60,
+ "h70": 1787,
+ "roof70": 1431
+}
