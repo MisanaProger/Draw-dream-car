@@ -1,0 +1,25 @@
+{
+ "energy": {
+  "f": 0.012,
+  "eta_trans": 0.9,
+  "eta_alt": 0.5,
+  "p_acc_w": 300,
+  "idle_lph": 0.6,
+  "petrol_mj_per_l": 32.0,
+  "m3_per_l": 0.973,
+  "eta_city": 0.18,
+  "eta_hwy": 0.27,
+  "mixed_city_share": 0.37,
+  "test_load_kg": 100
+ },
+ "target_mass": 1230,
+ "cxa": 0.7,
+ "eco_target": 6.5,
+ "eco_threshold": 7.1,
+ "profile": {
+  "city": 0.55,
+  "highway": 0.35,
+  "mountain_and_rough": 0.1
+ },
+ "gas_price": 5750
+}
