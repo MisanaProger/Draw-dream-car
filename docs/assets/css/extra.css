@@ -102,3 +102,5 @@
 .lab-app .ly-cg { fill: var(--md-default-fg-color); }
 .lab-app .ly-cg2 { fill: none; stroke: var(--md-default-fg-color); stroke-width: 6; }
 .lab-app .ly-svg .ly-in { font-size: 64px; fill: var(--md-default-fg-color); }
+/* Глава 2.3: стоимость кузова от выпуска */
+.pf-svg { width: 100%; max-width: 680px; height: auto; }
