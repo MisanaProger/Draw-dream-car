@@ -1,0 +1,83 @@
+{
+ "wb": 2620,
+ "lf": 810,
+ "L": 4400,
+ "H": 1501,
+ "D": 622,
+ "tail": 3590,
+ "heads": {
+  "front": {
+   "x": 1685.4076497436474,
+   "z": 1265.4561731747294,
+   "r": 122.27475000000001,
+   "top": 1387.7309231747295
+  },
+  "rear": {
+   "x": 2461.2375505349805,
+   "z": 1272.2155466954885,
+   "r": 122.27475000000001,
+   "top": 1394.4902966954885
+  }
+ },
+ "eye": {
+  "x": 1587.5878497436474,
+  "v1": 1268.476512126092,
+  "v2": 1192.476512126092
+ },
+ "vision": {
+  "a_pillar_max_deg": 6,
+  "eye_separation": 65,
+  "v1": {
+   "x": 68,
+   "z": 665
+  },
+  "v2": {
+   "x": 68,
+   "z": 589
+  },
+  "datum_left_deg": 17,
+  "datum_up_deg": 7,
+  "datum_down_deg": 5,
+  "pillar_distance": [
+   600,
+   700,
+   800
+  ],
+  "cowl_distance": 900
+ },
+ "limits": {
+  "engine_box": {
+   "x0": -330,
+   "x1": 250,
+   "top_front_z": 720,
+   "top_z": 780
+  },
+  "pedestrian_gap": 80,
+  "head_r_share": 0.065,
+  "head_clear": 60,
+  "glass_width": 1350,
+  "deck_min": 250,
+  "trunk_floor_z": 479,
+  "trunk_width": 1000,
+  "trunk_fill": 0.75,
+  "seatback_behind_h": 200,
+  "ahmed": [
+   25,
+   35
+  ]
+ },
+ "profile": {
+  "hood_front_z": 760,
+  "windscreen_deg": 28,
+  "backlight_deg": 28,
+  "deck_z": 1060,
+  "belt_z": 1000,
+  "roof_drop": 25,
+  "bumper_z": 480
+ },
+ "zf": 603,
+ "zr": 623,
+ "x_front_h": 1520,
+ "x_rear_h": 2295,
+ "x_seat": 2495.4177505349803
+}

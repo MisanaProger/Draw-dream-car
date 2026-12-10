@@ -111,3 +111,8 @@
 .md-typeset .sy-dsm .sy-on { background: color-mix(in srgb, var(--md-accent-fg-color) 30%, transparent); font-weight: 600; }
 .md-typeset .sy-dsm .sy-diag { background: var(--md-default-fg-color--lightest); }
 .md-typeset .sy-dsm .sy-off { opacity: .35; }
+/* Глава 3.1: эскиз поверх компоновки */
+.lab-app .sk-body { fill: var(--md-primary-fg-color); fill-opacity: .12; stroke: var(--md-default-fg-color); stroke-width: 8; stroke-linejoin: round; }
+.lab-app .sk-engine { fill: var(--md-default-fg-color--lighter); fill-opacity: .4; }
+.lab-app .sk-head { fill: none; stroke: #d9534f; stroke-width: 6; }
+.lab-app .sk-zone { fill: none; stroke: #d9534f; stroke-width: 3; stroke-dasharray: 14 10; }
