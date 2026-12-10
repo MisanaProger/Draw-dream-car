@@ -86,3 +86,19 @@
 .lab-app .oc-svg .axis { stroke-width: 4; }
 .lab-app .oc-svg .guide { stroke-width: 4; stroke-dasharray: 24 16; }
 .oc-bad { color: #c62828; }
+/* Глава 2.2: компоновка в разрезе */
+.ly-svg { width: 100%; max-width: 820px; height: auto; }
+.lab-app .ly-svg .lbl { font-size: 80px; }
+.lab-app .ly-env { fill: var(--md-primary-fg-color); fill-opacity: .06; stroke: var(--md-default-fg-color--lighter); stroke-width: 4; }
+.lab-app .ly-wheel { fill: var(--md-default-fg-color--light); fill-opacity: .35; stroke: var(--md-default-fg-color--light); stroke-width: 6; }
+.lab-app .ly-hub { fill: var(--md-default-fg-color); }
+.lab-app .ly-zone { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 6; stroke-dasharray: 24 14; }
+.lab-app .ly-floor { stroke: var(--md-default-fg-color--light); stroke-width: 8; }
+.lab-app .ly-fuel { fill: #d9a441; fill-opacity: .7; }
+.lab-app .ly-cng { fill: #4fb37a; fill-opacity: .8; stroke: #2e7a50; stroke-width: 5; }
+.lab-app .ly-bat { fill: var(--md-accent-fg-color); fill-opacity: .55; }
+.lab-app .ly-spare { fill: none; stroke: var(--md-default-fg-color--light); stroke-width: 10; }
+.lab-app .ly-h { fill: #d9534f; }
+.lab-app .ly-cg { fill: var(--md-default-fg-color); }
+.lab-app .ly-cg2 { fill: none; stroke: var(--md-default-fg-color); stroke-width: 6; }
+.lab-app .ly-svg .ly-in { font-size: 64px; fill: var(--md-default-fg-color); }

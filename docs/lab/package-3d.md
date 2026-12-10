@@ -20,4 +20,13 @@
 
 ## Откуда модель
 
-Модель строит скрипт `models/scripts/build_package.py` из файла `models/reference/vaz2101.yaml`. Поменяйте в файле базу, колею или свесы и запустите скрипт заново — модель на сайте обновится. Так же в части II будет строиться компоновка нашей машины, и две модели можно будет сравнить рядом.
+Модель строит скрипт `models/scripts/build_package.py` из файла `models/reference/vaz2101.yaml`. Поменяйте в файле базу, колею или свесы и запустите скрипт заново — модель на сайте обновится. Тем же скриптом строится компоновка нашей машины (глава 2.2):
+
+<model-viewer src="../../assets/models/our_package.glb"
+  alt="Компоновка нашей машины: габарит, колёса, точки посадки, зоны под полом и баллоны метана"
+  camera-controls touch-action="pan-y" auto-rotate
+  camera-orbit="35deg 75deg 70%" shadow-intensity="0.6"
+  style="width:100%;height:420px;background:var(--md-code-bg-color);border-radius:8px">
+</model-viewer>
+
+Оранжевые бруски — зоны Z1 и Z2 под полом, зелёные — баллоны метана.
