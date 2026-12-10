@@ -116,3 +116,5 @@
 .lab-app .sk-engine { fill: var(--md-default-fg-color--lighter); fill-opacity: .4; }
 .lab-app .sk-head { fill: none; stroke: #d9534f; stroke-width: 6; }
 .lab-app .sk-zone { fill: none; stroke: #d9534f; stroke-width: 3; stroke-dasharray: 14 10; }
+.lab-app .sf-comb { stroke: var(--md-accent-fg-color); stroke-width: 1; opacity: .55; }
+.lab-app .sf-comb-line { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 1.5; }

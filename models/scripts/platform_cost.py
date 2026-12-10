@@ -7,7 +7,7 @@
 5. Выбор для малой серии и путь к массовой.
 6. Эталон 2101: почему ВАЗ штамповал.
 
-Запуск:  python models/scripts/platform.py
+Запуск:  python models/scripts/platform_cost.py
 Пишет docs/assets/data/platform.json для виджета «Стоимость кузова от выпуска».
 """
 import json

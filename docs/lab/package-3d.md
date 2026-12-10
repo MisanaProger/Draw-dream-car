@@ -30,3 +30,12 @@
 </model-viewer>
 
 Оранжевые бруски — зоны Z1 и Z2 под полом, зелёные — баллоны метана.
+
+Поверх компоновки — объём кузова (глава 3.2): сечения, протянутые по силуэту главы 3.1. Модель строит `models/scripts/surfaces.py`.
+
+<model-viewer src="../../assets/models/our_body.glb"
+  alt="Объёмная модель кузова нашей машины: лофт сечений, стёкла, колёса"
+  camera-controls touch-action="pan-y" auto-rotate
+  camera-orbit="35deg 75deg 70%" shadow-intensity="0.6"
+  style="width:100%;height:420px;background:var(--md-code-bg-color);border-radius:8px">
+</model-viewer>

@@ -67,7 +67,7 @@ $$
 
 ## 3. Практика
 
-Модель — [`models/scripts/platform.py`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/scripts/platform.py).
+Модель — [`models/scripts/platform_cost.py`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/scripts/platform_cost.py).
 
 ### Почему кузов жёсткий
 
@@ -225,12 +225,12 @@ $$
 ## 6. Артефакт в репозитории
 
 - [`models/project/platform.yaml`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/project/platform.yaml) — сечения, нагрузки, пять технологий с оснасткой, переменной стоимостью и массой; у каждого числа есть статус;
-- [`models/scripts/platform.py`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/scripts/platform.py) — кручение открытых и замкнутых сечений, изгиб порога, стоимость от выпуска, точки смены технологий, лимит инвестиций, проверка на 2101. Пишет `platform.json` для виджета;
+- [`models/scripts/platform_cost.py`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/scripts/platform_cost.py) — кручение открытых и замкнутых сечений, изгиб порога, стоимость от выпуска, точки смены технологий, лимит инвестиций, проверка на 2101. Пишет `platform.json` для виджета;
 - в [`requirements.yaml`](https://github.com/MisanaProger/Draw-dream-car/blob/main/models/project/requirements.yaml) — R-STR-01, R-INV-01.
 
 ```bash
 python models/scripts/vehicle_layout.py   # нужен layout.json из главы 2.2
-python models/scripts/platform.py
+python models/scripts/platform_cost.py
 ```
 
 ## 7. Как это делают на заводе
