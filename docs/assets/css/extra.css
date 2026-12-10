@@ -104,3 +104,10 @@
 .lab-app .ly-svg .ly-in { font-size: 64px; fill: var(--md-default-fg-color); }
 /* Глава 2.3: стоимость кузова от выпуска */
 .pf-svg { width: 100%; max-width: 680px; height: auto; }
+/* Глава 2.4: матрица связей */
+.md-typeset .sy-dsm { font-size: .68rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.md-typeset .sy-dsm th, .md-typeset .sy-dsm td { padding: .15rem .35rem; border: 1px solid var(--md-default-fg-color--lightest); text-align: center; min-width: 1.6rem; }
+.md-typeset .sy-dsm tr th:first-child { text-align: left; white-space: nowrap; }
+.md-typeset .sy-dsm .sy-on { background: color-mix(in srgb, var(--md-accent-fg-color) 30%, transparent); font-weight: 600; }
+.md-typeset .sy-dsm .sy-diag { background: var(--md-default-fg-color--lightest); }
+.md-typeset .sy-dsm .sy-off { opacity: .35; }
