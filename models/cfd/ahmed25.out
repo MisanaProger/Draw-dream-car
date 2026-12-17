@@ -1,0 +1,6 @@
+ahmed25: случай записан в models/cfd/runs/ahmed25; A = 0.112 м²
+ahmed25: Cd = 0.349 (разброс 0.000), CdA = 0.039 м², ячеек 415918
+
+real	8m48.004s
+user	32m12.543s
+sys	0m55.548s

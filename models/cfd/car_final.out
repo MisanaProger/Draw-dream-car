@@ -1,0 +1,6 @@
+car_final: случай записан в models/cfd/runs/car_final; A = 2.204 м²
+car_final: Cd = 0.357 (разброс 0.017), CdA = 0.787 м², ячеек 861662
+
+real	23m7.331s
+user	83m49.991s
+sys	2m11.106s

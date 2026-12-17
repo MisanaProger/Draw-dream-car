@@ -118,3 +118,6 @@
 .lab-app .sk-zone { fill: none; stroke: #d9534f; stroke-width: 3; stroke-dasharray: 14 10; }
 .lab-app .sf-comb { stroke: var(--md-accent-fg-color); stroke-width: 1; opacity: .55; }
 .lab-app .sf-comb-line { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 1.5; }
+.lab-app .ae-main { fill: var(--md-primary-fg-color); }
+.lab-app .ae-add { fill: var(--md-accent-fg-color); opacity: .75; }
+.lab-app .ae-lim { stroke: var(--md-default-fg-color); stroke-dasharray: 5 4; stroke-width: 1.5; }

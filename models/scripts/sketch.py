@@ -69,7 +69,7 @@ def build(p=PF):
     # капот: от передней кромки до точки стекла; высоту стыка (cowl) ищем пересечением с прямой капота,
     # капот проходит над задним верхним углом мотора с зазором
     eb = LM["engine_box"]
-    hood_front = (-LF + 50, p["hood_front_z"])
+    hood_front = (-LF + p.get("hood_front_dx", 50), p["hood_front_z"])
     hood_rear_pt = (eb["x1"], eb["top_z"] + LM["pedestrian_gap"])
     k = (hood_rear_pt[1] - hood_front[1]) / (hood_rear_pt[0] - hood_front[0])
     # пересечение капота z = hf_z + k(x − x0) и стекла z = z_edge + (x − x_header)·tan a
@@ -171,7 +171,7 @@ if __name__ == "__main__":
               f"{'  зона кризиса' if not t['checks']['ahmed'][0] else ''}")
     eb = LM["engine_box"]
     k_min = (eb["top_z"] - eb["top_front_z"]) / (eb["x1"] - eb["x0"])
-    hf_min = eb["top_front_z"] + LM["pedestrian_gap"] - k_min * (eb["x0"] - (-LF + 50))
+    hf_min = eb["top_front_z"] + LM["pedestrian_gap"] - k_min * (eb["x0"] - (-LF + PF.get("hood_front_dx", 50)))
     print(f"  самая низкая передняя кромка капота при зазоре {LM['pedestrian_gap']} мм над всем мотором: {hf_min:.0f} мм")
 
     print("\n=== 5. Пропорции ===")

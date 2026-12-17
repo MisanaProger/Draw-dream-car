@@ -1,0 +1,6 @@
+car_tail: случай записан в models/cfd/runs/car_tail; A = 2.204 м²
+car_tail: Cd = 0.376 (разброс 0.025), CdA = 0.829 м², ячеек 861794
+
+real	25m55.066s
+user	93m53.527s
+sys	2m38.775s

@@ -68,6 +68,7 @@
  },
  "profile": {
   "hood_front_z": 760,
+  "hood_front_dx": 50,
   "windscreen_deg": 28,
   "backlight_deg": 28,
   "deck_z": 1060,
