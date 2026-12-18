@@ -133,3 +133,10 @@
 .lab-app .st-path { fill: none; stroke: var(--md-primary-fg-color); stroke-width: 2; }
 .lab-app .st-pt { fill: var(--md-primary-fg-color); }
 .lab-app .st-pt-sheet { fill: var(--md-accent-fg-color); }
+
+/* Глава 3.5: импульс удара */
+.lab-app .cr-pulse { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 2.5; }
+.lab-app .cr-zone { fill: var(--md-primary-fg-color); opacity: .25; }
+.lab-app .cr-zone2 { fill: var(--md-primary-fg-color); opacity: .45; }
+.lab-app .cr-cabin { fill: var(--md-default-fg-color--lightest); }
+.lab-app .cr-crush { fill: var(--md-accent-fg-color); }
