@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" font-family="Roboto, Arial, sans-serif" font-size="14">
+<style>text{fill:#8a8f98} .t{font-size:16px;font-weight:600} .ln{fill:none;stroke:#8a8f98;stroke-width:2} .ac{fill:#ef6c00;fill-opacity:.3;stroke:#ef6c00;stroke-width:2} .bl{fill:#1e88e5;fill-opacity:.3;stroke:#1e88e5;stroke-width:2} .rd{fill:#d84315;fill-opacity:.3;stroke:#d84315;stroke-width:2} .dim{stroke:#8a8f98;stroke-width:1;stroke-dasharray:4 3}</style>
+<text x="20" y="32" class="t">А. Коробка 80×80×2.5 мм: выштамповки на шаге складки</text>
+<rect x="90" y="60" width="300.0" height="160.0" class="ln"/>
+<text x="82" y="145.0" text-anchor="end">бампер</text>
+<rect x="390.0" y="50" width="8" height="180.0" fill="#8a8f98"/>
+<text x="404.0" y="136.0">фланец</text><text x="404.0" y="154.0">на лонжерон</text>
+<path d="M125.5400956818664 60 Q139.5400956818664 74 153.5400956818664 60" class="ac"/>
+<path d="M125.5400956818664 220.0 Q139.5400956818664 206.0 153.5400956818664 220.0" class="ac"/>
+<ellipse cx="139.5400956818664" cy="140.0" rx="8" ry="51.2" class="bl"/>
+<path d="M224.62028704559918 60 Q238.62028704559918 46 252.62028704559918 60" class="bl"/>
+<path d="M224.62028704559918 220.0 Q238.62028704559918 234.0 252.62028704559918 220.0" class="bl"/>
+<ellipse cx="238.62028704559918" cy="140.0" rx="8" ry="51.2" class="ac"/>
+<line x1="90.0" x2="139.5400956818664" y1="246.0" y2="246.0" class="dim"/>
+<line x1="139.5400956818664" x2="139.5400956818664" y1="238.0" y2="254.0" class="dim"/>
+<text x="114.7700478409332" y="266.0" text-anchor="middle">H = 25</text>
+<line x1="139.5400956818664" x2="238.62028704559918" y1="246.0" y2="246.0" class="dim"/>
+<line x1="238.62028704559918" x2="238.62028704559918" y1="238.0" y2="254.0" class="dim"/>
+<text x="189.0801913637328" y="266.0" text-anchor="middle">2H = 50 мм</text>
+<text x="580" y="32" class="t">Сечение по выштамповке</text>
+<path d="M600 60 L638.0 60 Q660.0 74 682.0 60 L720 60 L720 98.0 Q734 120.0 720 142.0 L720 180 L682.0 180 Q660.0 166 638.0 180 L600 180 L600 142.0 Q586 120.0 600 98.0 Z" class="ln"/>
+<text x="750" y="78">сверху и снизу — внутрь,</text>
+<text x="750" y="98">по бокам — наружу;</text>
+<text x="750" y="118">у следующей пары наоборот.</text>
+<text x="750" y="138">Так задают симметричную</text>
+<text x="750" y="158">складку и её место</text>
+<text x="20" y="302" class="t">Б. После удара: складки по 2H, смято 110 из 150 мм</text>
+<rect x="90" y="330" width="195.0" height="104.0" class="dim" fill="none"/>
+<polyline points="232.3,330 245.5,320 258.7,330 271.8,320 285.0,330" class="ln" stroke-width="2.5"/>
+<polyline points="232.3,434.0 245.5,444.0 258.7,434.0 271.8,444.0 285.0,434.0" class="ln" stroke-width="2.5"/>
+<line x1="232.35" x2="232.35" y1="330" y2="434.0" class="ln"/>
+<rect x="285.0" y="320" width="8" height="124.0" fill="#8a8f98"/>
+<text x="301.0" y="370">лонжерон цел —</text><text x="301.0" y="390">коробку меняют на болтах</text>
+<text x="90" y="464.0">пунктир — коробка до удара</text>
+<text x="580" y="302" class="t">В. Стойка B: твёрдый верх, мягкий низ</text>
+<path d="M640 330 L680 330 L695 520.4 L625 520.4 Z" class="rd"/>
+<path d="M625 520.4 L695 520.4 L705 610 L615 610 Z" class="bl"/>
+<text x="725" y="370">закалён в штампе:</text>
+<text x="725" y="390">предел текучести</text>
+<text x="725" y="410">950–1700 МПа —</text>
+<text x="725" y="430">держит форму у груди</text>
+<text x="725" y="540.0">охлаждён медленнее:</text>
+<text x="725" y="560.0">340–780 МПа, удлинение &gt; 10 % —</text>
+<text x="725" y="580.0">шарнир внизу, без трещин</text>
+<text x="20" y="516" class="t">Г. Перёд: ступени толщины и инициаторы</text>
+<rect x="20" y="540" width="120.0" height="40" fill="#ef6c00" fill-opacity=".3" stroke="#ef6c00" stroke-width="2"/>
+<text x="80.0" y="565" text-anchor="middle">коробка 2,5</text>
+<rect x="140.0" y="540" width="224.0" height="40" fill="#1e88e5" fill-opacity=".3" stroke="#1e88e5" stroke-width="2"/>
+<text x="252.0" y="565" text-anchor="middle">лонжерон 2,5</text>
+<rect x="364.0" y="540" width="120.0" height="40" fill="#d84315" fill-opacity=".3" stroke="#d84315" stroke-width="2"/>
+<text x="424.0" y="565" text-anchor="middle">у мотора 3,0</text>
+<path d="M155.50296451894187 540 Q164.50296451894187 551 173.50296451894187 540" class="ac"/>
+<path d="M204.50889355682557 540 Q213.50889355682557 551 222.50889355682557 540" class="ac"/>
+<rect x="484.0" y="524" width="10" height="72" fill="#8a8f98"/><text x="500.0" y="565">щит</text>
+<text x="20" y="612">сила растёт от бампера к щиту: сначала мнётся то, что дешевле чинить</text>
+</svg>
