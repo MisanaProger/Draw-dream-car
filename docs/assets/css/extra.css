@@ -121,3 +121,15 @@
 .lab-app .ae-main { fill: var(--md-primary-fg-color); }
 .lab-app .ae-add { fill: var(--md-accent-fg-color); opacity: .75; }
 .lab-app .ae-lim { stroke: var(--md-default-fg-color); stroke-dasharray: 5 4; stroke-width: 1.5; }
+
+/* Глава 3.4: каркас на стенде кручения */
+.st-svg { width: 100%; max-width: 860px; height: auto; }
+.lab-app .st-glass { stroke: #5aa9e6; stroke-width: 8; stroke-dasharray: 30 20; opacity: .7; }
+.lab-app .st-sheet { stroke: var(--md-default-fg-color--light); stroke-width: 6; stroke-dasharray: 16 16; opacity: .6; }
+.lab-app .st-load { fill: var(--md-accent-fg-color); }
+.lab-app .st-fix { fill: var(--md-default-fg-color); }
+.lab-app .st-grid { stroke: var(--md-default-fg-color--lightest); stroke-width: 1; }
+.lab-app .st-lbl { fill: var(--md-default-fg-color--light); font-size: 14px; }
+.lab-app .st-path { fill: none; stroke: var(--md-primary-fg-color); stroke-width: 2; }
+.lab-app .st-pt { fill: var(--md-primary-fg-color); }
+.lab-app .st-pt-sheet { fill: var(--md-accent-fg-color); }
