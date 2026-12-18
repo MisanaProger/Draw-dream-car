@@ -153,3 +153,19 @@
 .ma-sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
 .ma-sw.ma-h { background: #78909c; } .ma-sw.ma-d { background: #1e88e5; } .ma-sw.ma-p { background: #d84315; }
 .ma-sw.ma-a { background: #26a69a; } .ma-sw.ma-s { background: #bdbdbd; }
+/* гл. 4.1 — подвеска */
+.su-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.su-row svg { flex: 1 1 300px; max-width: 520px; height: auto; }
+.lab-app .su-ground { stroke: var(--md-default-fg-color--light); stroke-width: 2; }
+.lab-app .su-rail { fill: var(--md-default-fg-color--lightest); stroke: var(--md-default-fg-color--lighter); }
+.lab-app .su-tyre { fill: #546e7a; opacity: .35; stroke: #37474f; }
+.lab-app .su-arm { stroke: #1e88e5; stroke-width: 5; stroke-linecap: round; }
+.lab-app .su-strut { stroke: #d84315; stroke-width: 7; stroke-linecap: round; }
+.lab-app .su-knuckle { stroke: #6d4c41; stroke-width: 5; stroke-linecap: round; }
+.lab-app .su-tie { stroke: #26a69a; stroke-width: 3; stroke-linecap: round; }
+.lab-app .su-aux { stroke: var(--md-default-fg-color--light); stroke-dasharray: 4 4; stroke-width: 1; }
+.lab-app .su-pt { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color); stroke-width: 1.5; }
+.lab-app .su-rc { fill: var(--md-accent-fg-color); }
+.lab-app .su-cam { fill: none; stroke: #d84315; stroke-width: 2.5; }
+.lab-app .su-toe { fill: none; stroke: #26a69a; stroke-width: 2.5; }
+.lab-app .su-cam-pt { fill: #d84315; } .lab-app .su-toe-pt { fill: #26a69a; }
