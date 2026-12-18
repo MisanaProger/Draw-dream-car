@@ -140,3 +140,16 @@
 .lab-app .cr-zone2 { fill: var(--md-primary-fg-color); opacity: .45; }
 .lab-app .cr-cabin { fill: var(--md-default-fg-color--lightest); }
 .lab-app .cr-crush { fill: var(--md-accent-fg-color); }
+/* Глава 3.6: материалы каркаса */
+.lab-app .ma-h { fill: #78909c; }
+.lab-app .ma-d { fill: #1e88e5; }
+.lab-app .ma-p { fill: #d84315; }
+.lab-app .ma-a { fill: #26a69a; }
+.lab-app .ma-s { fill: #bdbdbd; }
+.lab-app .ma-bar { fill: var(--md-default-fg-color--lighter); }
+.lab-app .ma-bar.ma-on { fill: var(--md-accent-fg-color); }
+.lab-app text.ma-on { fill: var(--md-default-fg-color); font-weight: 600; }
+.ma-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .7rem; margin: .3rem 0; }
+.ma-sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+.ma-sw.ma-h { background: #78909c; } .ma-sw.ma-d { background: #1e88e5; } .ma-sw.ma-p { background: #d84315; }
+.ma-sw.ma-a { background: #26a69a; } .ma-sw.ma-s { background: #bdbdbd; }
